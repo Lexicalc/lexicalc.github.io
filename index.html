@@ -4640,6 +4640,12 @@ $("tomenu").onclick=()=>quitGame();
  b.onclick=()=>{plNav=false;quitGame();openDaily()};e.insertBefore(b,rw)})();
 onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(id==="home"||id==="soloP"||id==="freeP"||id==="dailyP")plNav=false;
  const b=$("plDy");if(b&&id==="end"){b.textContent=t("plDy");b.classList.toggle("hide",!(plNav&&dLeft()>0))}}catch(e){}return r})(onShow);
+// ----- Quick play: the end-of-game "Menu" button goes back to the Quick play list, not to the Solo menu -----
+let fqNav=false;
+all("#freeP [data-m]").forEach(b=>b.addEventListener("click",()=>{fqNav=true}));
+quitGame=(o=>function(){const f=fqNav;fqNav=false;const r=o.apply(this,arguments);try{if(f&&!$("soloP").classList.contains("hide"))show("freeP")}catch(e){}return r})(quitGame);
+$("playB").addEventListener("click",()=>{fqNav=false});
+onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(id==="home"||id==="dailyP")fqNav=false}catch(e){}return r})(onShow);
 try{if(!$("home").classList.contains("hide")){renderBan();nwBadge();nwLaunch()}}catch(e){}
 applyLang();
 </script></body></html>
