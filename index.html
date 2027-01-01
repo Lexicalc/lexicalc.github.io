@@ -5068,5 +5068,258 @@ chDuelH=(o=>function(g,A,B){const h=o.apply(this,arguments);return spDu(g,A,B)?h
  R("en","rML","a single round; on a tie, the fastest comes first.","a single round (Final Sprint is ranked on points, 1 per letter); on a tie, the fastest comes first.");
  R("fr","rDU","🏅 À résultat égal, le plus rapide l'emporte.","🏅 Au Sprint final, c'est le nombre de points qui compte (1 par lettre). À résultat égal, le plus rapide l'emporte.");
  R("en","rDU","🏅 On equal results, the fastest wins.","🏅 In Final Sprint, points decide (1 per letter). On equal results, the fastest wins.")}
+// ===================== END OF GAME (January 2027) =====================
+// 1) Result screens: suspense, then the result (turn-based match, room). 2) Emoji reactions to friends' results.
+// 3) "Congratulations" and confetti for a 10-letter word or 8 out of 8 in the Daily Game.
+Object.assign(T.fr,{erTap:"👆 Touche l'écran",erGo:"il est temps de découvrir le résultat !",erCont:"Continuer ▶",
+ erTb:"🔁 Match au tour par tour",erTbEnd:"Ton match contre {n} est terminé,",
+ erWin:"Victoire !",erWinF:"Victoire par forfait",erWinA:"Victoire par abandon",erLoss:"Bien joué !",erLossF:"Défaite par forfait",erDraw:"Égalité parfaite !",erDrawF:"Match arrêté",
+ erBeat:"Tu bats <b>{n}</b> de {m}",erBeatBy:"<b>{n}</b> remporte le match de {m}",erDrawS:"<b>{n}</b> et toi terminez à égalité",
+ erFOpp:"{n} n'a pas joué 2 tours de suite",erFMe:"Tu n'as pas joué 2 tours de suite",erFBoth:"Deux tours manqués de chaque côté",erAOpp:"{n} a abandonné le match",
+ erTours:"{n} tours",erStop:"arrêté au tour {n}",erTour:"Tour",erCloseT:"Si près du but",erClose:"Il t'a manqué {n}.",
+ erRec:"Vos derniers matchs",erW1:"{n} victoire",erWN:"{n} victoires",erD1:"{n} nul",erDN:"{n} nuls",erL1:"{n} défaite",erLN:"{n} défaites",
+ erSee:"Voir le détail du tour {n} ›",erDecider:"🔁 La belle",
+ erMine:"Voici ton résultat. Celui de {n} et le score du match restent cachés jusqu'à la révélation.",erShow:"Découvrir le résultat ▶",
+ erMpC:"👥 Salon {n}",erMpEnd:"La partie est terminée,",erMpGo:"place au classement final !",erMpIn:"Révélation en même temps pour tout le salon",
+ erMp1:"Félicitations !",erMp3:"Sur le podium !",erMpT:"Classement final",erMpMe:"Tu termines à la <b>{n} place</b> sur {m}",erMpSee:"Voir le détail ▶",
+ rxT:"Réactions",rxMe:"Ta réaction au résultat de {n}",rxTap:"👏 Touche le résultat d'un ami pour y réagir.",rxErr:"Impossible d'envoyer ta réaction.",
+ rxBy1:"{n} a réagi à ton résultat",rxByN:"{n} ont réagi à ton résultat",rxOnT:"Match contre {n}",rxOnY:"Duel",rxHide:"Masquer",
+ felT:"🥳 Félicitations\u00a0!",felL:"Un mot de 10 lettres, impossible de faire mieux\u00a0!",felW:"8 mots sur 8\u00a0: la perfection\u00a0!"});
+Object.assign(T.en,{erTap:"👆 Tap the screen",erGo:"time to find out the result!",erCont:"Continue ▶",
+ erTb:"🔁 Turn-based match",erTbEnd:"Your match against {n} is over,",
+ erWin:"Victory!",erWinF:"Victory by forfeit",erWinA:"Victory: opponent gave up",erLoss:"Well played!",erLossF:"Lost by forfeit",erDraw:"Dead heat!",erDrawF:"Match stopped",
+ erBeat:"You beat <b>{n}</b> by {m}",erBeatBy:"<b>{n}</b> wins the match by {m}",erDrawS:"<b>{n}</b> and you finish level",
+ erFOpp:"{n} missed 2 turns in a row",erFMe:"You missed 2 turns in a row",erFBoth:"Two missed turns on each side",erAOpp:"{n} gave up the match",
+ erTours:"{n} turns",erStop:"stopped at turn {n}",erTour:"Turn",erCloseT:"So close",erClose:"You were {n} short.",
+ erRec:"Your recent matches",erW1:"{n} win",erWN:"{n} wins",erD1:"{n} draw",erDN:"{n} draws",erL1:"{n} loss",erLN:"{n} losses",
+ erSee:"See turn {n} in detail ›",erDecider:"🔁 Decider",
+ erMine:"Here is your result. {n}'s result and the match score stay hidden until the reveal.",erShow:"Find out the result ▶",
+ erMpC:"👥 Room {n}",erMpEnd:"The game is over,",erMpGo:"here comes the final ranking!",erMpIn:"Revealed at the same time for the whole room",
+ erMp1:"Congratulations!",erMp3:"On the podium!",erMpT:"Final ranking",erMpMe:"You finish <b>{n}</b> out of {m}",erMpSee:"See the details ▶",
+ rxT:"Reactions",rxMe:"Your reaction to {n}'s result",rxTap:"👏 Tap a friend's result to react to it.",rxErr:"Couldn't send your reaction.",
+ rxBy1:"{n} reacted to your result",rxByN:"{n} reacted to your result",rxOnT:"Match against {n}",rxOnY:"Duel",rxHide:"Hide",
+ felT:"🥳 Congratulations!",felL:"A 10-letter word: you can't do better!",felW:"8 words out of 8: perfection!"});
+(()=>{document.querySelector("main").insertAdjacentHTML("beforeend",'<section id="revP" class="pg hide"></section>');document.body.insertAdjacentHTML("beforeend",'<div id="rvFl"></div>');
+ const st=document.createElement("style");st.textContent=`
+#revP{position:relative;overflow:hidden;margin:-16px -16px -24px;padding:16px 16px 24px;min-height:calc(100dvh - 40px)}
+#revP .rvL{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100dvh - 80px)}
+#revP .chip2{display:inline-flex;align-items:center;background:var(--card);border:1.5px solid var(--ln);border-radius:20px;padding:5px 14px;color:var(--ac);font-size:13px;font-weight:800;margin-top:4px}
+#revP .rays{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(242,177,52,.3) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:rvSpin 24s linear infinite}
+#rvF>*:not(.rays){position:relative}
+#rvA.tp{cursor:pointer;-webkit-user-select:none;user-select:none}
+#rvA .bigc{position:relative;width:150px;height:150px;margin:84px 0 34px;display:flex;align-items:center;justify-content:center}
+#rvA .disc{position:absolute;inset:0;border-radius:50%;background:var(--card);border:1.5px solid var(--ln);box-shadow:0 7px 0 var(--sh)}
+#rvA .bigc span{position:relative;font-size:76px;animation:rvPulse 1.6s ease-in-out infinite}
+#rvA h2{position:relative;font-size:23px;line-height:1.3;margin:0 10px}#rvA h2 em{font-style:normal;color:var(--ac);display:block;margin-top:6px}
+#rvA .tap{margin:auto 0 40px;padding-top:20px;font-size:16px;font-weight:900;color:var(--mut);animation:rvBlink 1.4s ease-in-out infinite}
+#rvA .cd{margin:30px 0 0;width:86px;height:86px;border-radius:50%;box-shadow:inset 0 0 0 5px var(--ac);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:var(--ac);animation:rvPulse 1s ease-in-out infinite}
+#rvF .med{width:104px;height:104px;flex:none;margin:26px 0 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--muT);animation:rvMed .65s cubic-bezier(.34,1.56,.64,1) both}
+#rvF .med b{font-size:54px;line-height:1}#rvF .med sup{font-size:20px;margin-left:1px;position:relative;top:-14px}
+#rvF .med.m1{background:var(--mu);box-shadow:0 6px 0 var(--muD),0 0 0 10px rgba(242,177,52,.2)}
+#rvF .med.m2{background:#ccd2de;box-shadow:0 6px 0 #9aa3b5,0 0 0 10px rgba(154,163,181,.2)}
+#rvF .med.m3{background:#d9a066;box-shadow:0 6px 0 #a4713c,0 0 0 10px rgba(201,138,74,.2)}
+#rvF .med.mn{background:var(--card);color:var(--tx);box-shadow:0 6px 0 var(--sh),inset 0 0 0 1.5px var(--ln)}
+#rvF h2.ct{font-size:30px;margin:6px 0 4px;animation:rvZoom .45s cubic-bezier(.34,1.56,.64,1) .4s both}
+#rvF .cpl{font-size:17px;font-weight:800;margin:0;animation:rvUp .4s ease-out .7s both}#rvF .cpl b{color:var(--ac)}
+#rvF .cpt{font-size:14px;font-weight:700;color:var(--mut);margin:4px 0 16px;animation:rvUp .4s ease-out .8s both}
+#rvF .sc2{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 8px;animation:rvUp .4s ease-out .9s both}
+#rvF .sc2>div{background:var(--card);border:1.5px solid var(--ln);border-radius:14px;padding:8px 12px;text-align:left;min-width:0}#rvF .sc2>div.w{border-color:var(--mu);box-shadow:0 0 0 1.5px var(--mu)}
+#rvF .sc2 small{display:block;font-size:13px;font-weight:800;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rvF .sc2 b{font-size:28px;font-weight:900}#rvF .sc2 .w b{color:var(--ac)}
+#rvF .tl2{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:8px 12px;margin:0 0 10px;text-align:left;animation:rvUp .4s ease-out 1s both}
+#rvF .tl2 p{display:flex;gap:8px;margin:0;font-size:13px;font-weight:800;line-height:24px}#rvF .tl2 p span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rvF .tl2 p i{font-style:normal;flex:0 0 62px;text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rvF .tl2 p i.w{color:var(--ac)}#rvF .tl2 p.h{color:var(--mut)}
+#rvF .cbox{width:100%;box-sizing:border-box;display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin:0 0 10px;animation:rvUp .4s ease-out 1.05s both}
+#rvF .cbox>span{flex:0 0 40px;height:40px;border-radius:10px;background:var(--in);display:flex;align-items:center;justify-content:center;font-size:22px}
+#rvF .cbox b{display:block;font-size:15px;font-weight:900}#rvF .cbox p{margin:0;font-size:14px;font-weight:700;color:var(--mut);line-height:1.35}
+#rvF .rxB{animation:rvUp .4s ease-out 1.1s both}
+#rvF .lk2{background:none;border:0;color:var(--ac);font:inherit;font-size:14px;font-weight:800;margin:0 0 4px;padding:8px;cursor:pointer;animation:rvFade .4s ease-out 1.2s both}
+#rvF .pod{width:100%;margin-top:4px}#rvF .pod .pb{transform-origin:bottom;animation:rvBar .45s cubic-bezier(.34,1.56,.64,1) both}#rvF .pod .pn{animation:rvFade .3s ease-out both}
+#rvF .pod .p3 .pb{animation-delay:.9s}#rvF .pod .p2 .pb{animation-delay:1.1s}#rvF .pod .p1 .pb{animation-delay:1.3s}
+#rvF .pod .p3 .pn{animation-delay:1.1s}#rvF .pod .p2 .pn{animation-delay:1.3s}#rvF .pod .p1 .pn{animation-delay:1.5s}
+#rvF .rkr{width:100%;box-sizing:border-box;text-align:left;animation:rvUp .4s ease-out 1.5s both}
+#rvF .rvBt{width:100%;margin:auto 0 0;padding-top:12px;gap:10px;display:flex;animation:rvUp .4s ease-out 1.3s both}#rvF .rvBt .btn{flex:1;height:56px;padding:0 8px;font-size:16px;font-weight:900}
+#rvFl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:85}#rvFl.on{animation:rvFlash .45s ease-out both}
+@keyframes rvSpin{to{transform:rotate(360deg)}}
+@keyframes rvPulse{50%{transform:scale(1.07) rotate(3deg)}}
+@keyframes rvBlink{50%{opacity:.35}}
+@keyframes rvFade{from{opacity:0}to{opacity:1}}
+@keyframes rvMed{0%{opacity:0;transform:scale(.2) rotate(-25deg)}55%{opacity:1;transform:scale(1.18) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes rvZoom{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:none}}
+@keyframes rvUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes rvBar{from{transform:scaleY(0)}to{transform:none}}
+@keyframes rvFlash{from{opacity:.85}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#revP *,#rvFl,.felB{animation:none!important}}
+.rxC{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.rxC:empty{display:none}
+.rxC span{background:var(--in);border:1px solid var(--ln);border-radius:10px;padding:0 6px;font-size:13px;font-weight:900;line-height:22px;white-space:nowrap}.rxC span.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.rkr .rxC{flex:0 0 auto;flex-wrap:nowrap}[data-rx]{cursor:pointer}
+.rxP{margin:4px 0 14px;text-align:center}.rxP small{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.rxP div{display:flex;gap:4px;background:var(--card);border:1.5px solid var(--ln);border-radius:16px;padding:5px}.rxP.tg div{border-color:var(--ac)}
+.rxP button{flex:1;height:44px;min-width:0;border:0;border-radius:11px;background:transparent;font-size:25px;padding:0;cursor:pointer}.rxP button.on{background:var(--mu)}
+.rxB{width:100%;box-sizing:border-box;margin:10px 0 12px}.rxB .rxP{margin:0}.rxB p{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:7px 12px;font-size:14px;font-weight:800;margin:0 0 8px;text-align:left}.rxB p b{font-size:18px;margin-left:4px}
+#rxN{display:flex;align-items:center;margin:0 0 18px;background:var(--card);border:1.5px solid var(--ac);border-radius:14px;box-shadow:0 3px 0 var(--sh)}#rxN.hide{display:none}
+#rxN button{border:0;background:none;font:inherit;color:var(--tx);cursor:pointer}#rxN .g{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 12px;text-align:left}#rxN i{font-style:normal;font-size:26px;white-space:nowrap}
+#rxN .g span{min-width:0}#rxN b{display:block;font-size:15px;font-weight:900}#rxN small{display:block;font-size:13px;font-weight:700;color:var(--mut)}#rxN .x{flex:0 0 46px;height:46px;font-size:17px;color:var(--mut)}
+#chB .res .rv{white-space:normal}#chB .res .rn{flex:0 0 auto}
+.felB{background:var(--mu);color:var(--muT);border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 4px 0 var(--muD);margin:6px 0 16px;animation:felIn .55s cubic-bezier(.3,1.5,.6,1) both}
+.felB b{display:block;font-size:26px;font-weight:900;margin-bottom:2px}.felB span{font-size:15px;font-weight:700}
+@keyframes felIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}`;
+ document.head.appendChild(st)})();
+
+// ----- result screens: shared tools -----
+const ERK="lxRv",ERB="lxRvB",erGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}},erPut=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+let erTm=[];
+const erSeen=k=>!!erGet(ERK)[k];
+function erMark(k){const a=Object.entries(erGet(ERK)).filter(x=>x[0]!==k).slice(-300);a.push([k,1]);erPut(ERK,Object.fromEntries(a))}
+// first time this version is opened: matches that ended more than 12 hours ago count as already seen
+function erBase(){const o=erGet(ERB);if(!o[ME.id]){o[ME.id]=Date.now()-12*3600000;erPut(ERB,o)}return o[ME.id]}
+const erSuf=n=>ordN(n).slice(String(n).length);
+function erClr(){erTm.forEach(clearTimeout);erTm=[]}
+function erFlash(){const f=$("rvFl");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
+const erPts=n=>n===1?t("spPt1"):t("spPtN",n);
+const erBox=(ic,b,p)=>'<div class="cbox"><span>'+ic+"</span><div><b>"+b+"</b><p>"+p+"</p></div></div>";
+const erMed=(c,h)=>'<div class="med '+c+'">'+h+"</div>";
+const erSus=(chip,icon,l1,l2,end,tap)=>'<div class="rvL'+(tap?" tp":"")+'" id="rvA"><span class="chip2">'+chip+'</span><div class="bigc"><div class="rays"></div><div class="disc"></div><span>'+icon+"</span></div><h2>"+l1+"<em>"+l2+"</em></h2>"+end+"</div>";
+const erRays='<div class="rays" style="top:140px"></div>';
+
+// ----- turn-based match -----
+const erTurnK=(id,k)=>"t|"+ME.id+"|"+id+"|"+k,erEndK=id=>"e|"+ME.id+"|"+id;
+let erHold=0,erScan=0;
+// the end of this match has not been revealed yet (nothing to reveal to a player who gave up)
+const erDue=m=>!!(ME&&m&&m.status==="done"&&!(m.reason==="abandon"&&m.result==="loss")&&!erSeen(erEndK(m.id))&&(Date.parse(m.ended_at||"")||0)>=erBase());
+async function erDet(id){if(tbDet&&tbDet.id===id&&tbDet.tours.length)return;try{const r=await Promise.race([sb.rpc("tb_detail",{p_match:id}),wait(4000).then(()=>null)]);if(r&&!r.error)tbDet={id,tours:(r.data&&r.data.tours)||[]}}catch(e){}}
+function erRec(m){const a=(tbMine()||[]).filter(x=>x.status==="done"&&x.opp===m.opp),c=r=>a.filter(x=>x.result===r).length,w=c("win"),d=c("draw"),l=c("loss"),one=n=>L==="fr"?n<2:n===1;
+ return[t(one(w)?"erW1":"erWN",w),t(one(d)?"erD1":"erDN",d),t(one(l)?"erL1":"erLN",l)].join(" · ")}
+function erTbEnd(m,next){erClr();next=next||openTb;tbCur=m.id;
+ const st=tbSt(m),N=st.length,D=tbDet&&tbDet.id===m.id?tbDet.tours:[],me=m.my_score|0,op=m.opp_score|0,gap=Math.abs(me-op),nm=esc(m.opp_name||"?"),F=m.reason==="forfeit",A=m.reason==="abandon",win=m.result==="win",loss=m.result==="loss";
+ let med,ttl,cpl;
+ if(win){med=erMed("m1","<b>"+(F||A?"🏳️":"🏆")+"</b>");ttl=t(F?"erWinF":A?"erWinA":"erWin");cpl=F||A?t(F?"erFOpp":"erAOpp",nm):t("erBeat",nm,erPts(gap))}
+ else if(loss){med=erMed("m2",F?"<b>🏳️</b>":"<b>2</b><sup>"+erSuf(2)+"</sup>");ttl=t(F?"erLossF":"erLoss");cpl=F?t("erFMe"):t("erBeatBy",nm,erPts(gap))}
+ else{med=erMed("mn","<b>🤝</b>");ttl=t(F?"erDrawF":"erDraw");cpl=F?t("erFBoth"):t("erDrawS",nm)}
+ let rows="",last=0;
+ for(let k=1;k<=N;k++){const x=D[k-1];if(!x||!x.rv)continue;last=k;const a=x.me?x.me.pts|0:0,b=x.opp?x.opp.pts|0:0;
+  rows+="<p><span>"+k+" · "+tbPlan(st[k-1],false).split(" + ").map(gNoEm).join(" + ")+'</span><i class="'+(a>b?"w":"")+'">+'+a+'</i><i class="'+(b>a?"w":"")+'">+'+b+"</i></p>"}
+ const P=$("revP"),fin='<div class="rvL" id="rvF">'+erRays+'<span class="chip2">'+t("erTb")+"</span>"+med+'<h2 class="ct">'+ttl+'</h2><p class="cpl">'+cpl+'</p><p class="cpt">'+t(m.kind==="n"?"pN":"pQ")+" · "+t(F||A?"erStop":"erTours",F||A?m.tour:N)+"</p>"+
+  '<div class="sc2"><div class="'+(me>op?"w":"")+'"><small>'+esc(t("chYou"))+"</small><b>"+me+'</b></div><div class="'+(op>me?"w":"")+'"><small>'+nm+"</small><b>"+op+"</b></div></div>"+
+  (rows?'<div class="tl2"><p class="h"><span>'+t("erTour")+"</span><i>"+esc(t("chYou"))+"</i><i>"+nm+"</i></p>"+rows+"</div>":"")+
+  (loss&&!F&&gap>0&&gap<=10?erBox("⚡",t("erCloseT"),t("erClose",erPts(gap))):"")+erBox("🤝",t("erRec"),erRec(m))+
+  (m.opp?'<div class="rxB" data-rxb="'+esc("t~"+m.id+"~"+m.opp+"~"+(m.opp_name||"?"))+'"></div>':"")+(last?'<button class="lk2" id="erDetB">'+t("erSee",last)+"</button>":"")+
+  '<div class="rvBt"><button class="btn" id="erRev">'+t(!win&&!loss&&!F?"erDecider":"tbRev")+'</button><button class="btn p" id="erNext">'+t("erCont")+"</button></div></div>";
+ P.innerHTML=erSus(t("erTb"),"⚔️",t("erTbEnd",nm),t("erGo"),'<div class="tap">'+t("erTap")+"</div>",1);show("revP");window.scrollTo(0,0);
+ $("rvA").onclick=()=>{erMark(erEndK(m.id));erFlash();P.innerHTML=fin;window.scrollTo(0,0);if(win&&!F&&!A)erTm.push(setTimeout(a3Conf,250));rxFill();rxLoad("t",[m.id]);
+  $("erNext").onclick=()=>{erClr();next()};
+  if(last)$("erDetB").onclick=()=>{erClr();openTbR(last)};
+  $("erRev").onclick=()=>busy2($("erRev"),async()=>{const id=await tbCreate(m.opp,"q",GL,m.opp_name);if(id){erClr();await tbLoad();openTbM(id)}})}}
+// the player who plays the last turn second: their own result first, then the reveal
+function erTbMine(m,k){const x=tbDet.tours[k-1],sv=x.rv;x.rv=false;try{openTbR(k)}finally{x.rv=sv}
+ $("tbRT").textContent=t("tbRT",k)+" ";// the extra space stops openTbR from drawing the page again with the opponent's answers
+ const b=$("tbRB"),w=b.querySelector(".mpw");if(w)w.textContent=t("erMine",m.opp_name);$("tbRBack").classList.add("hide");
+ b.insertAdjacentHTML("beforeend",'<button class="btn p mb" id="erShowB" style="margin-top:14px">'+t("erShow")+"</button>");$("erShowB").onclick=()=>erTbEnd(m)}
+openTbR=(o=>function(){$("tbRBack").classList.remove("hide");return o.apply(this,arguments)})(openTbR);
+// back to the match after a turn
+tbBack=async function(id,tour){tbCur=id;tbDet=null;show("tbP");$("tbPT").textContent="";$("tbPB").innerHTML='<p class="dnote">'+t("frLoad")+"</p>";$("tbPBtn").innerHTML="";
+ try{await tbFlush()}catch(e){}await tbLoad();const m=tbRow(id);if(!m)return openTb();
+ if(erDue(m)){await erDet(id);if(!tbOpen("tbP")||tbCur!==id)return;const x=tour&&tbDet&&tbDet.id===id&&tbDet.tours[tour-1];
+  if(x&&x.rv&&m.reason==="end"){erMark(erTurnK(id,tour));return erTbMine(m,tour)}return erTbEnd(m,()=>openTbM(id))}
+ erHold=1;try{await openTbM(id)}finally{erHold=0}
+ const x=tour&&tbOpen("tbP")&&tbDet&&tbDet.id===id&&tbDet.tours[tour-1];if(!x||!x.rv||!(m.tour>tour||m.status==="done"))return;
+ erMark(erTurnK(id,tour));toast(t("tbTourEnd",tour));openTbR(tour)};
+// opening a match: the end if it has not been seen yet, otherwise the last finished turn, once
+openTbM=(o=>async function(id,quiet){const ok=()=>ME&&!erHold&&(!quiet||$("modal").classList.contains("hide"));
+ if(!quiet&&!tbRow(id))await tbLoad();
+ if(ok()&&erDue(tbRow(id))){const pg=document.querySelector("main>.pg:not(.hide)");tbCur=id;await erDet(id);
+  if(pg===document.querySelector("main>.pg:not(.hide)")&&tbCur===id&&ok()&&erDue(tbRow(id)))return erTbEnd(tbRow(id),()=>openTbM(id));return}
+ const r=await o.apply(this,arguments),m=tbRow(id);
+ if(!quiet&&ok()&&tbCur===id&&tbOpen("tbP")&&m&&m.status==="run"&&m.tour>1&&tbDet&&tbDet.id===id){const k=m.tour-1,x=tbDet.tours[k-1];if(x&&x.rv&&!erSeen(erTurnK(id,k))){erMark(erTurnK(id,k));openTbR(k)}}
+ return r})(openTbM);
+// turn-based menu: matches that ended while the player was away, one after the other
+async function erTbScan(){if(erScan||!ME||!sb||!SESS)return;erScan=1;
+ try{if(!tbMine()||Date.now()-TBL.at>15000)await tbLoad();
+  const m=(tbMine()||[]).filter(erDue).sort((a,b)=>(Date.parse(a.ended_at)||0)-(Date.parse(b.ended_at)||0))[0];if(!m)return;
+  await erDet(m.id);if(tbOpen("tbMenu")&&$("modal").classList.contains("hide"))erTbEnd(m)}catch(e){}finally{erScan=0}}
+openTb=(o=>function(){const r=o.apply(this,arguments);if(ME)erTbScan();return r})(openTb);
+$("tbGo").onclick=$("tbNBack").onclick=()=>openTb();
+
+// ----- rooms: 5 seconds of suspense, then the podium, for everyone at the same time (not in Quick play) -----
+const ERMP={};
+function erMpShow(R,k,o){erClr();const P=$("revP"),rid=R.rid,chip=esc(t("erMpC",MP.code?fmtCode(MP.code):"")),ok=()=>MP&&MP.R&&MP.R.ph==="end"&&MP.R.rid===rid;
+ P.innerHTML=erSus(chip,"🏁",t("erMpEnd"),t("erMpGo"),'<div class="cd" id="erCd">5</div><div class="tap">'+t("erMpIn")+"</div>");show("revP");window.scrollTo(0,0);
+ const pod=()=>{erFlash();const s=mpStand(1),me=s.find(x=>x.id===MID),top=s.filter(x=>x.pos<=3).slice(0,3),p=me?me.pos:0,pt=x=>x.tot+" "+t("pts");
+  let h=erRays+'<span class="chip2">'+chip+"</span>";
+  if(me)h+=erMed(p<4?"m"+p:"mn","<b>"+p+"</b><sup>"+erSuf(p)+"</sup>")+'<h2 class="ct">'+t(p===1?"erMp1":p<4&&p<s.length?"erMp3":"erLoss")+'</h2><p class="cpl">'+t("erMpMe",ordN(p),s.length)+'</p><p class="cpt">'+t("erMpT")+"</p>";
+  else h+='<h2 class="ct" style="margin:30px 0 20px">'+t("erMpT")+"</h2>";
+  h+='<div class="pod">'+[top[1],top[0],top[2]].map((z,j)=>z?'<div class="p'+Math.min(3,z.pos)+(z.id===MID?" me":"")+'"><span class="pn">'+esc(z.n)+'</span><div class="pb"><b>'+z.pos+"</b><small>"+pt(z)+"</small></div></div>":"<div></div>").join("")+"</div>"+
+   s.filter(x=>!top.includes(x)).map(x=>'<div class="rkr'+(x.id===MID?" me":"")+'"><b>'+x.pos+"</b><span>"+esc(x.n)+"</span><small><b>"+pt(x)+"</b></small></div>").join("")+
+   '<div class="rvBt"><button class="btn p" id="erNext">'+t("erMpSee")+"</button></div>";
+  P.innerHTML='<div class="rvL" id="rvF">'+h+"</div>";window.scrollTo(0,0);if(p===1)erTm.push(setTimeout(a3Conf,1400));
+  $("erNext").onclick=()=>{erClr();ERMP[k]="done";if(MP&&MP.R)o()}};
+ let n=5;const tick=()=>{if(!ok()){ERMP[k]="done";return}if(--n>0){$("erCd").textContent=n;erTm.push(setTimeout(tick,1000))}else pod()};erTm.push(setTimeout(tick,1000))}
+mpResShow=(o=>function(){const R=MP&&MP.R;if(R&&R.ph==="end"&&R.mo!=="q"&&R.last){const k=MP.code+"|"+R.gid+"|"+R.rid,s=ERMP[k];
+  if(!s){ERMP[k]="run";return erMpShow(R,k,o)}if(s==="run")return}
+ return o.apply(this,arguments)})(mpResShow);
+
+// ----- emoji reactions to a friend's result: Daily Game leaderboards (d), turn-based matches (t), duels between friends (y) -----
+// target = "kind~result~owner" (owner: account id, or nickname in a leaderboard, or empty for the sender of a duel received)
+const RXE=["👏","👍","😅","😮","😂","🐢"],RXC={};let rxDt="";
+const rxOn=()=>!!(ME&&sb&&SESS);
+const rxSplit=s=>{const a=String(s).split("~");return{k:a[0],r:a[1],o:a.slice(2).join("~")}};
+const rxM=(x,o)=>o?x.o===o||x.on===o:x.o!==ME.id;
+const rxRows=(k,r)=>RXC[k+"~"+r]||[];
+const rxMine=(k,r,o)=>{const x=rxRows(k,r).find(z=>z.m&&rxM(z,o));return x?x.e:""};
+async function rxLoad(k,refs){if(!rxOn())return;const id=ME.id;try{const r=await sb.rpc("react_get",{p_kind:k,p_refs:refs});if(r.error||!ME||ME.id!==id)return;
+ refs.forEach(f=>RXC[k+"~"+f]=[]);(r.data||[]).forEach(x=>{const A=RXC[k+"~"+x.ref];if(A)A.push({o:x.owner,on:x.owner_name,b:x.by_id,bn:x.by_name,e:x.emoji,m:!!x.mine})});rxFill()}catch(e){}}
+function rxChipH(a){const c={};a.forEach(x=>{const z=c[x.e]=c[x.e]||{n:0,m:0};z.n++;if(x.m)z.m=1});
+ return Object.keys(c).sort((x,y)=>c[y].n-c[x].n).map(e=>"<span"+(c[e].m?' class="on"':"")+">"+esc(e)+(c[e].n>1?" "+c[e].n:"")+"</span>").join("")}
+const rxPickH=(tg,nm,c)=>{const{k,r,o}=rxSplit(tg),cur=rxMine(k,r,o);return'<div class="rxP '+(c||"")+'" data-rxt="'+esc(tg)+'"><small>'+esc(t("rxMe",nm))+"</small><div>"+RXE.map(e=>'<button data-rxe="'+e+'"'+(e===cur?' class="on"':"")+">"+e+"</button>").join("")+"</div></div>"};
+function rxFill(){if(!ME)return;
+ all("[data-rx]").forEach(el=>{const{k,r,o}=rxSplit(el.dataset.rx),c=el.querySelector(".rxC");if(c)c.innerHTML=rxChipH(rxRows(k,r).filter(x=>rxM(x,o)))});
+ all("[data-rxb]").forEach(el=>{const a=el.dataset.rxb.split("~"),o=a[2],nm=a.slice(3).join("~"),got=rxRows(a[0],a[1]).filter(x=>x.o===ME.id&&(!o||x.b===o));
+  el.innerHTML=got.map(x=>"<p>"+esc(t("rxBy1",nm))+" <b>"+esc(x.e)+"</b></p>").join("")+rxPickH(a.slice(0,3).join("~"),nm)});
+ all(".rxP").forEach(p=>{const{k,r,o}=rxSplit(p.dataset.rxt),cur=rxMine(k,r,o);p.querySelectorAll("[data-rxe]").forEach(b=>b.classList.toggle("on",b.dataset.rxe===cur))})}
+async function rxSend(tg,e,p){if(!rxOn())return;const{k,r,o}=rxSplit(tg),A=RXC[k+"~"+r]=rxRows(k,r).slice(),i=A.findIndex(x=>x.m&&rxM(x,o)),nw=i>=0&&A[i].e===e?"":e;
+ if(i>=0)A.splice(i,1);if(nw)A.push({o:k!=="d"&&o||"?",on:o,b:ME.id,bn:ME.pseudo,e:nw,m:true});
+ rxFill();if(p.classList.contains("tg"))setTimeout(()=>p.remove(),350);
+ try{const x=await sb.rpc("react_set",{p_kind:k,p_ref:r,p_owner:o,p_emoji:nw});if(x.error||x.data!=="ok")throw 0}catch(z){toast(t("rxErr"));rxLoad(k,[r])}}
+function rxOpen(el){const old=document.querySelector(".rxP.tg"),tg=el.dataset.rx;if(old)old.remove();if(old&&old.dataset.rxt===tg)return;
+ (el.closest(".pod")||el).insertAdjacentHTML("afterend",rxPickH(tg,rxSplit(tg).o,"tg"))}
+document.addEventListener("click",ev=>{const c=ev.target.closest.bind(ev.target),b=c("[data-rxe]");if(b){const p=b.closest(".rxP");return rxSend(p.dataset.rxt,b.dataset.rxe,p)}
+ const el=c("[data-rx]");if(el&&ME&&!el.dataset.rd&&!el.classList.contains("me"))rxOpen(el)});
+// leaderboards: a player whose answer can be seen in detail gets the reactions inside that window
+document.addEventListener("click",ev=>{if(ev.target.closest("#modal"))return;const el=ev.target.closest("#rkL [data-rd][data-rx]");rxDt=el&&ME&&!el.classList.contains("me")?el.dataset.rx:""},true);
+modal=(o=>function(ti,h){const r=o.apply(this,arguments);if(rxDt){if(/class="(dtV|sol dtM)"/.test(h))$("mb").insertAdjacentHTML("beforeend",rxPickH(rxDt,rxSplit(rxDt).o));else rxDt=""}return r})(modal);
+rank=(o=>async function(g,off){const p=o.apply(this,arguments),tok=rkTok;const r=await p;try{if(tok===rkTok)rxRank()}catch(e){}return r})(rank);
+function rxRank(){const el=$("rkL"),day=addDay(pToday(),-rkO),me=myD(day,rkG);if(!rxOn()||!RKD||RKD.day!==day||RKD.g!==rkG||!((rkO&&day<dEarly())||(me&&me.done)))return;const ref=day+"|"+rkG;let fr=0;
+ el.querySelectorAll(".pod>div,.rkr").forEach(d=>{const n=d.querySelector(".pn,span");if(!n)return;if(!d.classList.contains("me"))fr++;d.dataset.rx="d~"+ref+"~"+n.textContent;d.insertAdjacentHTML(d.classList.contains("rkr")?"beforeend":"afterbegin",'<div class="rxC"></div>')});// podium: above the nickname, so that the steps stay level
+ if(!el.querySelector(".rkr,.pod"))return;if(fr)el.insertAdjacentHTML("beforeend",'<p class="dnote dtH">'+t("rxTap")+"</p>");rxFill();rxLoad("d",[ref])}
+// page of a finished match
+renderTbM=(o=>function(){const r=o.apply(this,arguments);try{const m=tbRow(tbCur),w=$("tbPB").querySelector(".win");if(rxOn()&&w&&m&&m.status==="done"&&m.opp){const nw=!RXC["t~"+m.id];
+  w.insertAdjacentHTML("afterend",'<div class="rxB" data-rxb="'+esc("t~"+m.id+"~"+m.opp+"~"+(m.opp_name||"?"))+'"></div>');rxFill();if(nw||!tbDet)rxLoad("t",[m.id])}}catch(e){}return r})(renderTbM);
+// duels between friends
+chView=(o=>function(e){const r=o.apply(this,arguments);try{if(!rxOn()||!e||!e.o)return r;const B=$("chB"),A=e.role==="in"?(e.fid&&e.me&&e.st==="done"?[["",e.o.n||"?"]]:[]):(e.fr||[]).filter(f=>f.st==="done"&&f.u).map(f=>[f.u,f.n||"?"]);
+  if(A.length){const S=B.querySelector(":scope>.sol");(S||B).insertAdjacentHTML(S?"beforebegin":"beforeend",'<h3 class="ct">'+t("rxT")+"</h3>"+A.map(a=>'<div class="rxB" data-rxb="'+esc("y~"+e.i+"~"+a.join("~"))+'"></div>').join(""));rxFill();rxLoad("y",[e.i])}}catch(x){}return r})(chView);
+// reactions received: a card on the home screen, until it is opened or hidden
+const RXK="lxRx";let RXF=null,rxAt=0;
+$("playB").insertAdjacentHTML("beforebegin",'<div id="rxN" class="hide"></div>');
+async function rxFeed(){if(!rxOn()){rxCard();return}if(RXF&&RXF.id===ME.id&&Date.now()-rxAt<120000)return rxCard();const id=ME.id;rxAt=Date.now();try{const r=await sb.rpc("react_feed");if(!r.error&&ME&&ME.id===id)RXF={id,rows:r.data||[]}}catch(e){}rxCard()}
+function rxCtx(k,ref){if(k==="d"){const[day,g]=ref.split("|"),off=Math.round((Date.parse(pToday())-Date.parse(day))/864e5);return DG.includes(g)&&off>=0&&off<RKN?{s:gNoEm(nameOf(g))+" · "+fmtDayS(day,true),go:()=>rank(g,off)}:null}
+ if(k==="t"){const m=tbRow(ref);return{s:m?t("rxOnT",m.opp_name):gNoEm(t("tbT")),go:()=>openTbM(ref)}}
+ if(k==="y")return{s:t("rxOnY"),go:async()=>{if(!chFind(ref))await daLoad();chOpenId(ref)}};return null}
+function rxCard(){const C=$("rxN"),G={};C.classList.add("hide");if(!ME||!RXF||RXF.id!==ME.id)return;const seen=erGet(RXK)[ME.id]||[];
+ RXF.rows.forEach(x=>{const k=x.kind+"~"+x.ref;(G[k]=G[k]||[]).push(x)});
+ for(const k of Object.keys(G)){const a=G[k],sk=k+"~"+a[0].created_at,c=seen.includes(sk)?null:rxCtx(a[0].kind,a[0].ref);if(!c)continue;
+  const nm=[...new Set(a.map(x=>x.by_name))],who=nm.length>3?nm.slice(0,3).join(", ")+"…":andJ(nm),em=[...new Set(a.map(x=>x.emoji))].slice(0,3).join("");
+  C.innerHTML='<button class="g"><i>'+esc(em)+"</i><span><b>"+esc(t(nm.length>1?"rxByN":"rxBy1",who))+"</b><small>"+esc(c.s)+'</small></span></button><button class="x" aria-label="'+esc(t("rxHide"))+'">✕</button>';C.classList.remove("hide");
+  const done=()=>{const o=erGet(RXK);o[ME.id]=(o[ME.id]||[]).concat(sk).slice(-60);erPut(RXK,o);rxCard()};
+  C.querySelector(".g").onclick=()=>{done();c.go()};C.querySelector(".x").onclick=done;return}}
+onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(id==="home")rxFeed()}catch(e){}return r})(onShow);
+
+// ----- Daily Game: "Congratulations" for a 10-letter word or 8 out of 8 -----
+// one shower of confetti at a time (personal best and congratulations in the same game)
+a3Conf=(o=>{let at=0;return function(){const n=Date.now();if(n-at<2500)return;at=n;return o.apply(this,arguments)}})(a3Conf);
+function felKind(){const m=daily&&!tbx&&!mpr?DGM[daily.g]:"";return m==="l"&&best&&best.length===10?"felL":m==="w"&&rounds&&rounds.length===8&&rounds.every(x=>x.done)?"felW":""}
+results=(o=>function(){const old=$("felB");if(old)old.remove();let k="";try{if(!over)k=felKind()}catch(e){}const r=o.apply(this,arguments);
+ try{if(k&&tbOpen("end")){$("eSub").insertAdjacentHTML("afterend",'<div id="felB" class="felB" role="status"><b>'+t("felT")+"</b><span>"+t(k)+"</span></div>");setTimeout(a3Conf,300)}}catch(e){}return r})(results);
+// ----- rules -----
+T.fr.rDx+="<p>👏 <b>Réactions</b> : touche le résultat d'un ami pour lui envoyer un emoji.</p>";
+T.en.rDx+="<p>👏 <b>Reactions</b>: tap a friend's result to send them an emoji.</p>";
 applyLang();
 </script></body></html>
