@@ -6,6 +6,10 @@ The files dict-fr.txt and dict-en.txt in this folder come from the
 themselves derived from the Letterpress word list.
 The game filtered them (words of 2 to 10 letters, without accents).
 
+Additions and checks (January 2027): Grammalecte spelling dictionary
+(Olivier R., MPL 2.0) and Wiktionary (CC BY-SA). The words are sorted by
+frequency with FrequencyWords (Hermit Dave, CC BY-SA 4.0).
+
 -----------------------------------------------------------------------
 
 MIT License
