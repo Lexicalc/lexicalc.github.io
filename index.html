@@ -5321,5 +5321,224 @@ results=(o=>function(){const old=$("felB");if(old)old.remove();let k="";try{if(!
 // ----- rules -----
 T.fr.rDx+="<p>👏 <b>Réactions</b> : touche le résultat d'un ami pour lui envoyer un emoji.</p>";
 T.en.rDx+="<p>👏 <b>Reactions</b>: tap a friend's result to send them an emoji.</p>";
+// ===================== FOLLOW-UP (January 2027) =====================
+// 1) Words added by the Admin, merged into the Word Hunt dictionary in every mode. 2) "Report this word" under a rejected word;
+// the answer comes back as a card on the home screen. 3) Admin: Words tab. 4) One streak and averages for each daily round.
+Object.assign(T.fr,{
+ wrB:"Signaler ce mot",wrH:"Tu penses que ce mot existe ? Signale-le, il sera vérifié.",wrSent:"✓ Mot signalé",
+ wrT:"Signaler « {n} »",wrP:"Le jeu a refusé ce mot. S'il existe vraiment, il sera ajouté au dictionnaire de Chasse aux mots pour tout le monde.",
+ wrNote:"Une précision ?",wrOpt:"(facultatif)",wrNoteP:"Ex. : adjectif, relatif au soleil",
+ wrInfD:"Si le mot est accepté avant la fin de la journée partout dans le monde, ton score du jour sera recompté. La réponse s'affichera à l'accueil du jeu.",
+ wrInf:"La réponse s'affichera à l'accueil du jeu.",wrFoot:"Un seul signalement par mot · 5 par jour maximum",
+ wrGo:"Envoyer",wrOk:"Merci ! Ton signalement est envoyé.",wrLim:"Tu as déjà envoyé 5 signalements en 24 heures. Réessaie demain !",
+ wrKnown:"Bonne nouvelle : ce mot vient d'être accepté !",wrErr:"Impossible d'envoyer ton signalement. Vérifie ta connexion internet.",
+ wrCd:"La partie du jour",wrCt:"Tour par tour",wrCm:"Salon",wrCy:"Duel",wrCo:"Partie classique",wrCq:"Partie rapide",
+ wrYes:"{n} est maintenant accepté\u00a0!",wrNo:"{n} n'a pas été retenu",wrThx:"Merci pour ton signalement",wrRec:"Score du jour recompté : 0 → {n} points",
+ wrYesM:"<p><b>{n}</b> fait maintenant partie du dictionnaire de Chasse aux mots. Merci pour ton signalement !</p>",
+ wrNoM:"<p><b>{n}</b> n'a pas été ajouté au dictionnaire.</p>",wrWhy:"<p>Raison : {n}.</p>",wrRk:"Voir le classement",
+ wdTab:"Mots",wdR:"Signalés ({n})",wdA:"Ajouter",wdL:"Mots ajoutés",wdNone:"Aucun signalement en attente. 👍",
+ wdRc:"Recompter La partie du jour ({n} joueur(s))",wdDic:"Chercher la définition",wdRef:"Refuser",wdAcc:"Accepter",
+ wdOk:"{n} ajouté au dictionnaire",wdOkR:"{n} ajouté · {m} score(s) du jour recompté(s)",wdRefOk:"{n} refusé : le joueur verra la réponse",
+ wdRefT:"Refuser « {n} »",wdRefH:"La raison est envoyée au joueur, dans sa langue.",wdRefO:"Autre raison",wdRefPfr:"Écris la raison, en français",wdRefPen:"Écris la raison, en anglais",
+ wdR1:"les verbes conjugués ne sont pas acceptés",wdR2:"les noms propres et les abréviations ne sont pas acceptés",wdR3:"ce mot ne figure pas dans les dictionnaires",wdR4:"les mots étrangers ne sont pas acceptés",
+ wdNew:"Nouveau mot",wdFr:"Français",wdEn:"Anglais",wdFmt:"{n} lettres",wdFmtKo:"De 2 à 10 lettres, sans accent ni tiret",
+ wdOut:"Absent du dictionnaire actuel",wdIn:"Déjà dans le dictionnaire",wdAdded:"Déjà ajouté",wdLd:"Vérification…",
+ wdTd:"Refusé à {n} joueur(s) dans La partie du jour en cours",wdTd0:"Personne ne l'a proposé dans La partie du jour en cours",wdRp:"Signalé par {n} joueur(s) : ils auront la réponse",
+ wdGo:"Ajouter le mot",wdLast:"Derniers ajouts",wdRm:"Retirer",wdRmQ:"<p>Retirer <b>{n}</b> du dictionnaire ? Il sera de nouveau refusé.</p><p class=\"dnote\">Les scores déjà obtenus avec ce mot ne changent pas.</p>",
+ wdRmOk:"{n} retiré",wdSrcM:"manuel",wdSrcR:"signalé",wdEmpty:"Aucun mot ajouté pour l'instant.",wdSql:"Impossible : as-tu lancé les 2 scripts « mots » dans Supabase ?",
+ avS:"Ta série sur cette épreuve",av0:"0 jour",avl:"Longueur moyenne",avc:"Écart moyen",avj:"Taux de réussite",avw:"Mots trouvés en moyenne",
+ av30:"30 derniers jours",avLet:"{n} lettres",avOn:"{n} / 8",avT:"📈 Tes épreuves du jour",avSt:"Séries",avCur:"En cours",avBest:"Record",avAv:"Moyennes",avH7:"7 j",avH30:"30 j",avHA:"Toujours",
+ avSn:"Jours de suite sur la même épreuve, sans gel.",avLeg:"Chasse aux mots : longueur du mot (0 si aucun mot valable) · Nombre cible : écart avec la cible, sans les parties sans réponse · Défi : réussite · Sprint final : mots trouvés sur 8."});
+Object.assign(T.en,{
+ wrB:"Report this word",wrH:"Think this word exists? Report it and it will be checked.",wrSent:"✓ Word reported",
+ wrT:"Report “{n}”",wrP:"The game rejected this word. If it really exists, it will be added to the Word Hunt dictionary for everyone.",
+ wrNote:"Anything to add?",wrOpt:"(optional)",wrNoteP:"E.g. adjective, to do with the sun",
+ wrInfD:"If the word is accepted before the day is over around the world, your daily score will be recounted. The answer will appear on the home screen.",
+ wrInf:"The answer will appear on the home screen.",wrFoot:"One report per word · 5 a day at most",
+ wrGo:"Send",wrOk:"Thanks! Your report has been sent.",wrLim:"You've already sent 5 reports in 24 hours. Try again tomorrow!",
+ wrKnown:"Good news: this word has just been accepted!",wrErr:"Couldn't send your report. Check your internet connection.",
+ wrCd:"Daily puzzle",wrCt:"Turn-based match",wrCm:"Room",wrCy:"Duel",wrCo:"Classic game",wrCq:"Quick play",
+ wrYes:"{n} is now accepted!",wrNo:"{n} wasn't accepted",wrThx:"Thanks for your report",wrRec:"Daily score recounted: 0 → {n} points",
+ wrYesM:"<p><b>{n}</b> is now in the Word Hunt dictionary. Thanks for your report!</p>",
+ wrNoM:"<p><b>{n}</b> hasn't been added to the dictionary.</p>",wrWhy:"<p>Reason: {n}.</p>",wrRk:"See the leaderboard",
+ wdTab:"Words",wdR:"Reports ({n})",wdA:"Add",wdL:"Added words",wdNone:"No reports waiting. 👍",
+ wdRc:"Recount the Daily puzzle ({n} player(s))",wdDic:"Look up the definition",wdRef:"Refuse",wdAcc:"Accept",
+ wdOk:"{n} added to the dictionary",wdOkR:"{n} added · {m} daily score(s) recounted",wdRefOk:"{n} refused: the player will see the answer",
+ wdRefT:"Refuse “{n}”",wdRefH:"The reason is sent to the player, in their language.",wdRefO:"Other reason",wdRefPfr:"Write the reason, in French",wdRefPen:"Write the reason, in English",
+ wdR1:"misspelt words aren't accepted",wdR2:"proper nouns and abbreviations aren't accepted",wdR3:"this word isn't in the dictionaries",wdR4:"foreign words aren't accepted",
+ wdNew:"New word",wdFr:"French",wdEn:"English",wdFmt:"{n} letters",wdFmtKo:"2 to 10 letters, no accents or hyphens",
+ wdOut:"Not in the current dictionary",wdIn:"Already in the dictionary",wdAdded:"Already added",wdLd:"Checking…",
+ wdTd:"Rejected for {n} player(s) in the current Daily puzzle",wdTd0:"Nobody tried it in the current Daily puzzle",wdRp:"Reported by {n} player(s): they'll get the answer",
+ wdGo:"Add the word",wdLast:"Latest additions",wdRm:"Remove",wdRmQ:"<p>Remove <b>{n}</b> from the dictionary? It will be rejected again.</p><p class=\"dnote\">Scores already earned with this word don't change.</p>",
+ wdRmOk:"{n} removed",wdSrcM:"manual",wdSrcR:"reported",wdEmpty:"No words added yet.",wdSql:"Not possible: have the 2 word scripts been run in Supabase?",
+ avS:"Your streak in this round",av0:"0 days",avl:"Average length",avc:"Average gap",avj:"Success rate",avw:"Average words found",
+ av30:"last 30 days",avLet:"{n} letters",avOn:"{n} / 8",avT:"📈 Your daily rounds",avSt:"Streaks",avCur:"Current",avBest:"Best",avAv:"Averages",avH7:"7 d",avH30:"30 d",avHA:"All time",
+ avSn:"Days in a row on the same round, no freezes.",avLeg:"Word Hunt: word length (0 if no valid word) · Target Number: gap to the target, rounds with no answer left out · Challenge: success rate · Final Sprint: words found out of 8."});
+(()=>{const st=document.createElement("style");st.textContent=`
+.wrBx{text-align:center;margin:10px 0 14px}.wrB{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;padding:0 14px;background:transparent;box-shadow:none;border:2px solid var(--ko);color:var(--ko);font-size:15px;font-weight:900}
+.wrB:disabled{opacity:1;border-color:var(--ln);color:var(--mut)}.wrH{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--mut)}
+.wrP{margin:0 0 10px}.wrCh{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.wrCh span{background:var(--in);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800}
+.wrL{display:block;font-size:14px;font-weight:800;margin:0 0 2px;text-align:left}.wrL small{color:var(--mut)}
+.wrI{background:var(--in);border-radius:12px;padding:10px 12px;margin:2px 0 8px;font-size:14px;text-align:left}.wrF{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 0}
+#wrN{display:flex;align-items:center;margin:0 0 18px;background:var(--card);border:1.5px solid var(--ok);border-radius:14px;box-shadow:0 3px 0 var(--sh)}#wrN.no{border-color:var(--ln)}#wrN.hide{display:none}
+#wrN button{border:0;background:none;font:inherit;color:var(--tx);cursor:pointer}#wrN .g{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 12px;text-align:left}#wrN i{font-style:normal;font-size:26px}
+#wrN .g span{min-width:0}#wrN b{display:block;font-size:15px;font-weight:900}#wrN small{display:block;font-size:13px;font-weight:700;color:var(--mut)}#wrN .x{flex:0 0 46px;height:46px;font-size:17px;color:var(--mut)}
+#admB[data-wn]{position:relative;overflow:visible}#admB[data-wn]::after,#admTabs [data-wn]::after{content:attr(data-wn);position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ko);color:#fff;font-size:12px;font-weight:800;line-height:20px;text-align:center;box-sizing:border-box}
+#admTabs{display:flex;flex-wrap:wrap}#admTabs .btn{flex:1 0 auto;padding:0 9px}#admTabs [data-ad=wd]{position:relative;overflow:visible}#admTabs [data-wn]::after{top:-2px;right:-2px;min-width:18px;height:18px;line-height:18px;font-size:11px}
+.row.tabs.wdTabs{grid-auto-columns:auto;grid-template-columns:1.3fr 1fr 1.3fr}.wdC{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.wdT{display:flex;align-items:center;justify-content:space-between;gap:8px}.wdT b{font-size:22px;letter-spacing:1.5px;word-break:break-all}.wdT span{flex:0 0 auto;background:var(--in);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900}
+.wdM{color:var(--mut);font-size:13px;font-weight:700;margin:6px 0 8px;line-height:1.45}.wdM q{color:var(--tx);font-style:italic}
+.wdSw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--in);border:0;border-radius:10px;padding:9px 12px;margin:0 0 10px;color:var(--tx);font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:left}
+.wdSw i{flex:0 0 auto;width:42px;height:24px;border-radius:12px;background:#b9ae9a;position:relative}.wdSw i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}.wdSw.on i{background:var(--ok)}.wdSw.on i::after{left:21px}
+.wdBt{display:flex;gap:8px}.wdBt .btn{flex:1;height:44px;padding:0 8px;font-size:15px;font-weight:900}.wdBt .wdD{flex:0 0 48px;font-size:20px}.wdBt .wdX{color:var(--ko)}.wdBt .wdO{background:var(--ok);color:#fff}
+.wdF label{display:block;font-size:14px;font-weight:800;margin:0 0 2px}.wdF .wdIn{text-transform:uppercase;letter-spacing:2px;font-size:20px}
+.wdK{background:var(--in);border-radius:12px;padding:8px 12px;margin:0 0 10px}.wdK:empty{display:none}.wdK p{display:flex;gap:8px;margin:4px 0;font-size:14px;font-weight:700}.wdK p i{font-style:normal;font-weight:900;flex:0 0 18px;text-align:center}.wdK .y i{color:var(--ok)}.wdK .n{color:var(--ko)}.wdK .m{color:var(--mut)}
+.wdLh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px}.wdLh b{color:var(--ac);font-size:16px}.wdLh span{color:var(--mut);font-size:13px;font-weight:800}
+.wdW{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 8px 8px 12px;margin:0 0 6px}.wdW b{font-size:16px;letter-spacing:1px}.wdW span{flex:1;min-width:0;color:var(--mut);font-size:12px;font-weight:700}.wdW .btn{height:36px;padding:0 12px;font-size:13px;color:var(--ko);width:auto}
+.wdRs{display:flex;flex-direction:column;gap:6px;margin:8px 0}.wdRs button{text-align:left;background:var(--in);border:2px solid transparent;border-radius:10px;padding:9px 12px;color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.wdRs button.on{border-color:var(--ac)}
+button.serB{width:100%;border:0;font:inherit;color:var(--tx);text-align:left;cursor:pointer}.avX{flex:1;min-width:0;display:flex;flex-direction:column}.serB .avX b{flex:none}.serB .avX small{white-space:normal}.serB em{font-style:normal;font-size:17px;font-weight:900;color:var(--ac);white-space:nowrap}.serB .chv{display:flex;color:var(--mut);margin:0 -6px 0 -4px}.serB .chv svg{color:inherit}
+.avM h3{margin:12px 0 2px;font-size:16px}.avM .stb td{background:var(--in);padding:8px 4px}.avM .stb td:first-child{padding-left:10px}.avM .dnote{font-size:13px;text-align:left;margin:0 0 4px}`;
+ document.head.appendChild(st)})();
+
+// ----- 1) added words: read at launch, kept on the phone -----
+const XWK="lxWords";let XW=null,xwAt=0,xwBusy=null;
+function xwGet(){if(XW)return XW;try{XW=JSON.parse(localStorage.getItem(XWK)||"null")}catch(e){XW=null}if(!XW||!Array.isArray(XW.fr)||!Array.isArray(XW.en))XW={fr:[],en:[]};return XW}
+// d.xw = words we added to this dictionary ourselves, so that they can be taken out again. Examples (d.list) keep their filter and their order.
+function xwTo(d,l){if(!d||!d.set||(l!=="fr"&&l!=="en"))return;const A=new Set(xwGet()[l]);if(!d.xw)d.xw=new Set();
+ const out=[...d.xw].filter(w=>!A.has(w)),add=[...A].filter(w=>!d.set.has(w));
+ if(out.length){out.forEach(w=>{d.set.delete(w);d.xw.delete(w)});d.list=d.list.filter(w=>!out.includes(w))}
+ add.forEach(w=>{d.set.add(w);d.xw.add(w)});const ex=add.filter(w=>!badW(w)&&!(l==="en"&&usW(w,d.set)));if(ex.length)d.list=d.list.concat(ex)}
+const xwBase=(d,w)=>!!(d&&d.set&&d.set.has(w)&&!(d.xw&&d.xw.has(w)));
+async function xwLoad(force){if(!sb||(!force&&Date.now()-xwAt<300000))return;if(xwBusy)return xwBusy;xwAt=Date.now();
+ xwBusy=(async()=>{try{const r=await sb.rpc("extra_words_get");if(r.error)throw r.error;const ok=a=>(Array.isArray(a)?a:[]).filter(w=>/^[a-z]{2,10}$/.test(w));
+   XW={fr:ok(r.data&&r.data.fr),en:ok(r.data&&r.data.en)};try{localStorage.setItem(XWK,JSON.stringify(XW))}catch(e){}["fr","en"].forEach(l=>xwTo(D[l],l))}catch(e){xwAt=Date.now()-240000}finally{xwBusy=null}})();return xwBusy}
+loadDict=(o=>async function(l){const d=await o.apply(this,arguments);try{xwTo(d,l);xwLoad()}catch(e){}return d})(loadDict);
+
+// ----- 2) report a rejected word (Word Hunt, every mode, account needed) -----
+const WRK="lxWrep",WRH="lxWrSeen",WRQ={};let wrN=0,wrAt=0,WRF=null,wrFAt=0;
+const WRIC='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+const wrSt=()=>{const a=ME&&erGet(WRK)[ME.id];return Array.isArray(a)?a:[]},wrDone=(w,l)=>wrSt().includes(l+"|"+w);
+function wrMark(w,l){if(!ME||wrDone(w,l))return;const o=erGet(WRK);o[ME.id]=wrSt().concat(l+"|"+w).slice(-300);erPut(WRK,o)}
+function wrFits(w,l){const c={};(l||[]).forEach(x=>c[x]=(c[x]||0)+1);for(const x of w){if(!c[x])return false;c[x]--}return true}
+// when the word was played (Daily Game: used if the score is recounted)
+tryL=(o=>function(){try{wrAt=daily&&daily.t0?dEl():0}catch(e){wrAt=0}return o.apply(this,arguments)})(tryL);
+function wrCtx(){if(daily){const g=daily.g,day=daily.day,ok=DGM[g]==="l"&&!acIsOff(day,g);return{m:"d",g:ok?g:null,day:ok?day:null}}
+ return{m:tbx?"t":mpr?"m":party?"o":chl&&(chl.opp||chNav)?"y":"q"}}
+function wrBtnH(w,l){w=String(w||"").toLowerCase();if(!ME||!sb||!/^[a-z]{2,10}$/.test(w)||(l!=="fr"&&l!=="en"))return"";
+ if(wrDone(w,l))return'<div class="wrBx"><button class="btn wrB" disabled>'+t("wrSent")+"</button></div>";
+ const id="w"+(++wrN);WRQ[id]={w,l,c:wrCtx(),tm:wrAt};
+ return'<div class="wrBx"><button class="btn wrB" data-wrep="'+id+'">'+WRIC+esc(t("wrB"))+'</button><p class="wrH">'+esc(t("wrH"))+"</p></div>"}
+xL=(o=>function(){let h=o.apply(this,arguments);try{const r=rounds&&rounds[0];if(tried&&!best&&r&&wrFits(tried,r.l)){const b=wrBtnH(tried,dl),i=h.indexOf('class="ecap'),j=i<0?-1:h.indexOf("</span></div>",i);
+ if(b)h=j<0?b+h:h.slice(0,j+13)+b+h.slice(j+13)}}catch(e){}return h})(xL);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-wrep]");if(b&&!b.disabled){e.preventDefault();wrOpen(b.dataset.wrep)}});
+function wrOpen(id){const q=WRQ[id];if(!q||!ME)return;if(wrDone(q.w,q.l))return wrDoneUI(q.w,q.l);
+ modal(t("wrT",q.w.toUpperCase()),'<p class="wrP">'+esc(t("wrP"))+'</p><div class="wrCh"><span>'+esc(t("nLetters",q.w.length))+"</span><span>"+esc(t("wrC"+q.c.m))+"</span></div>"+
+  '<label class="wrL" for="wrNote">'+esc(t("wrNote"))+" <small>"+esc(t("wrOpt"))+'</small></label><input class="fi" id="wrNote" maxlength="120" autocomplete="off" placeholder="'+esc(t("wrNoteP"))+'">'+
+  '<div class="wrI">ℹ️ '+esc(t(q.c.g?"wrInfD":"wrInf"))+'</div><p class="wrF">'+esc(t("wrFoot"))+"</p>",[{l:t("cancel"),f:closeModal},{l:t("wrGo"),c:"p",f:()=>wrSend(id)}])}
+function wrDoneUI(w,l){wrMark(w,l);all("[data-wrep]").forEach(b=>{const q=WRQ[b.dataset.wrep];if(q&&q.w===w&&q.l===l){b.disabled=true;b.textContent=t("wrSent");b.removeAttribute("data-wrep");const p=b.nextElementSibling;if(p&&p.classList.contains("wrH"))p.remove()}})}
+async function wrSend(id){const q=WRQ[id];if(!q)return;all("#mbtn button").forEach(b=>b.disabled=true);
+ const note=String(($("wrNote")||{}).value||"").trim().slice(0,120);let r;
+ // the score of the day must have reached the leaderboard first, so that it can be recounted
+ if(q.c.g)try{await Promise.race([sendMy(q.c.day,q.c.g),wait(5000)])}catch(e){}
+ try{r=await sb.rpc("word_report",{p_word:q.w,p_lang:q.l,p_mode:q.c.m,p_note:note,p_game:q.c.g||null,p_day:q.c.day||null,p_time_cs:q.c.g&&q.tm?Math.max(0,Math.min(3000,Math.round(q.tm/10))):null})}catch(e){r={error:e}}
+ const s=r&&!r.error?r.data:"",say=m=>modal(t("wrT",q.w.toUpperCase()),"<p>"+esc(m)+"</p>",[{l:t("ok"),c:"p",f:closeModal}]);
+ if(s==="ok"||s==="dup"||s==="known"){closeModal();wrDoneUI(q.w,q.l);toast(t(s==="known"?"wrKnown":"wrOk"));if(s==="known")xwLoad(true);return}
+ say(t(s==="limit"?"wrLim":s==="auth"?"eAuth":"wrErr"))}
+// answers received: a card on the home screen, until it is opened or hidden
+$("playB").insertAdjacentHTML("beforebegin",'<div id="wrN" class="hide"></div>');
+async function wrFeed(){if(!ME||!sb||!SESS)return wrCard();if(WRF&&WRF.id===ME.id&&Date.now()-wrFAt<180000)return wrCard();const id=ME.id;wrFAt=Date.now();
+ try{const r=await sb.rpc("word_my_reports");if(!r.error&&ME&&ME.id===id){WRF={id,rows:r.data||[]};wrSync()}}catch(e){}wrCard()}
+function wrSync(){let nw=0;WRF.rows.forEach(x=>{wrMark(x.word,x.lang);if(x.status==="accepted"&&!xwGet()[x.lang].includes(x.word))nw=1;
+  // recounted score: the result kept on this phone follows the leaderboard
+  if(x.recounted&&x.game&&x.day&&x.new_score>0){const day=String(x.day).slice(0,10),e=myD(day,x.game);if(e&&e.done&&!(+e.r>0))setMy(day,x.game,{...e,r:x.new_score,x:x.word,t:(x.time_cs==null?3000:x.time_cs)*10,sent:1})}});if(nw)xwLoad(true)}
+const wrCap=s=>s?s[0].toUpperCase()+s.slice(1):"";
+function wrCard(){const C=$("wrN");C.classList.add("hide");if(!ME||!WRF||WRF.id!==ME.id)return;const seen=erGet(WRH)[ME.id]||[],x=WRF.rows.find(z=>z.status!=="pending"&&!seen.includes(z.id));if(!x)return;
+ const W=esc(x.word.toUpperCase()),ok=x.status==="accepted";C.classList.toggle("no",!ok);
+ C.innerHTML='<button class="g"><i>'+(ok?"✅":"📕")+"</i><span><b>"+t(ok?"wrYes":"wrNo",W)+"</b><small>"+esc(ok?x.recounted?t("wrRec",x.new_score):t("wrThx"):wrCap(x.reason)||t("wrThx"))+'</small></span></button><button class="x" aria-label="'+esc(t("rxHide"))+'">✕</button>';C.classList.remove("hide");
+ const done=()=>{const o=erGet(WRH);o[ME.id]=(o[ME.id]||[]).concat(x.id).slice(-100);erPut(WRH,o);wrCard()};
+ C.querySelector(".x").onclick=done;C.querySelector(".g").onclick=()=>{done();const off=x.recounted&&x.game?dDiff(String(x.day).slice(0,10),pToday()):-1,rk=off>=0&&off<RKN&&DG.includes(x.game);
+  modal(t(ok?"wrYes":"wrNo",x.word.toUpperCase()),t(ok?"wrYesM":"wrNoM",W)+(x.recounted?"<p>"+t("wrRec",x.new_score)+"</p>":"")+(!ok&&x.reason?t("wrWhy",esc(x.reason)):""),
+   rk?[{l:t("ok"),f:closeModal},{l:t("wrRk"),c:"p",f:()=>{closeModal();rank(x.game,off)}}]:[{l:t("ok"),c:"p",f:closeModal}])}}
+onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(id==="home"){xwLoad();wrFeed()}}catch(e){}return r})(onShow);
+// the session can be ready after the home screen is shown
+setSess=(o=>async function(){const r=await o.apply(this,arguments);try{xwLoad();if(tbOpen("home")){wrFeed();rxFeed()}}catch(e){}return r})(setSess);
+setTimeout(()=>{try{xwLoad()}catch(e){}},2500);
+
+// ----- 3) Admin: Words tab (reports, adding a word, added words) -----
+let WD=null,wdSub="r",wdLg=GL,wdRc={},wdTok=0,wdTm=0,wdNAt=0,wdCk=null;
+const wdErr=e=>t(/adm_word|function|schema|PGRST202/i.test(String((e&&(e.message||e.code))||""))?"wdSql":"admErr"),wdKo=e=>modal(t("admT"),"<p>"+esc(wdErr(e))+"</p>",[{l:t("ok"),c:"p",f:closeModal}]);
+function wdBadge(){const n=admIs()&&WD&&WD.reports?WD.reports.length:0;[document.querySelector('#admTabs [data-ad="wd"]'),$("admB")].forEach(el=>{if(!el)return;if(n)el.setAttribute("data-wn",n>9?"9+":n);else el.removeAttribute("data-wn")})}
+async function wdCount(force){if(!admIs()||!sb||!SESS||(!force&&Date.now()-wdNAt<120000))return;wdNAt=Date.now();try{WD=await admRpc("adm_words")}catch(e){}wdBadge()}
+(()=>{const b=document.createElement("button");b.className="btn";b.dataset.ad="wd";b.textContent=t("wdTab");b.onclick=()=>admTab("wd");$("admTabs").appendChild(b)})();
+applyLang=(o=>function(){const r=o.apply(this,arguments);try{document.querySelector('#admTabs [data-ad="wd"]').textContent=t("wdTab")}catch(e){}return r})(applyLang);
+admTab=(o=>function(k){if(k!=="wd")return o.apply(this,arguments);ADT=k;all("#admTabs .btn").forEach(b=>b.classList.toggle("on",b.dataset.ad===k));admWd()})(admTab);
+admUI=(o=>function(){const r=o.apply(this,arguments);try{wdBadge();wdCount()}catch(e){}return r})(admUI);
+async function admWd(keep){const el=$("admC"),k=++ADTOK;if(!keep||!WD)admBusy(el);try{WD=await admRpc("adm_words")}catch(e){if(k===ADTOK)el.innerHTML='<p class="dnote">'+esc(wdErr(e))+"</p>";return}
+ if(k!==ADTOK)return;wdNAt=Date.now();wdBadge();wdDraw()}
+const wdFl=l=>l==="en"?"🇬🇧":"🇫🇷";
+function wdDraw(){if(ADT!=="wd"||!WD)return;const R=WD.reports||[],W=WD.words||[],tb=(k,x)=>'<button class="btn'+(wdSub===k?" on":"")+'" data-wds="'+k+'">'+esc(x)+"</button>";
+ $("admC").innerHTML='<div class="row tabs wdTabs">'+tb("r",t("wdR",R.length))+tb("a",t("wdA"))+tb("l",t("wdL"))+"</div>"+(wdSub==="r"?wdRepH(R):wdSub==="a"?wdAddH(W):wdListH(W));
+ all("[data-wds]").forEach(b=>b.onclick=()=>{wdSub=b.dataset.wds;wdDraw()});if(wdSub==="a")wdAddBind()}
+function wdRepH(R){if(!R.length)return'<p class="dnote" style="text-align:center;margin-top:18px">'+esc(t("wdNone"))+"</p>";
+ return R.map((x,i)=>{const on=wdRc[x.lang+"|"+x.word]!==false;
+  return'<div class="wdC"><div class="wdT"><b>'+esc(x.word.toUpperCase())+"</b><span>"+wdFl(x.lang)+" × "+(x.n|0)+'</span></div><div class="wdM">'+(x.modes||[]).map(m=>esc(t("wrC"+m))).join(" · ")+" · "+esc(x.who||"?")+" · "+admAgo(x.first)+(x.notes||[]).map(n=>"<br><q>"+esc(n)+"</q>").join("")+"</div>"+
+   (x.daily?'<button class="wdSw'+(on?" on":"")+'" data-wdsw="'+i+'" role="switch" aria-checked="'+on+'"><span>'+esc(t("wdRc",x.daily))+"</span><i></i></button>":"")+
+   '<div class="wdBt"><button class="btn wdD" data-wdd="'+i+'" aria-label="'+esc(t("wdDic"))+'">📖</button><button class="btn wdX" data-wdx="'+i+'">'+esc(t("wdRef"))+'</button><button class="btn wdO" data-wdo="'+i+'">'+esc(t("wdAcc"))+"</button></div></div>"}).join("")}
+$("admC").addEventListener("click",ev=>{if(ADT!=="wd"||!WD)return;const gt=a=>{const b=ev.target.closest("["+a+"]");return b?(WD.reports||[])[+b.getAttribute(a)]:null},rm=ev.target.closest("[data-wdrm]");let x;
+ if((x=gt("data-wdsw"))){const k=x.lang+"|"+x.word;wdRc[k]=wdRc[k]===false;wdDraw()}
+ else if((x=gt("data-wdd")))showDef(x.word,x.lang);
+ else if((x=gt("data-wdo")))wdAccept(x.word,x.lang,!!x.daily&&wdRc[x.lang+"|"+x.word]!==false,ev.target.closest("button"));
+ else if((x=gt("data-wdx")))wdRefuse(x.word,x.lang);
+ else if(rm){const a=rm.dataset.wdrm.split("|");wdRemove(a[1],a[0])}});
+async function wdAccept(w,l,rc,b){b.disabled=true;let r;try{r=await admRpc("adm_word_add",{p_word:w,p_lang:l,p_recount:rc})}catch(e){b.disabled=false;return wdKo(e)}
+ const W=w.toUpperCase(),n=r&&r.recounted|0;toast(r&&r.status==="exists"&&!n?t("wdAdded"):n?t("wdOkR",W,n):t("wdOk",W));xwLoad(true);admWd(true)}
+function wdRefuse(w,l){const W=w.toUpperCase(),RS=["wdR1","wdR2","wdR3","wdR4"].map(k=>T[l][k]);let cur=0;// reasons in the language of the word, which is the player's language
+ const draw=v=>{$("mb").innerHTML='<p class="dnote">'+esc(t("wdRefH"))+'</p><div class="wdRs">'+RS.concat(t("wdRefO")).map((s,i)=>'<button class="'+(cur===i?"on":"")+'" data-wdrs="'+i+'">'+esc(s)+"</button>").join("")+'</div><input class="fi'+(cur===4?"":" hide")+'" id="wdRsT" maxlength="140" autocomplete="off" placeholder="'+esc(t("wdRefP"+l))+'">';
+  const f=$("wdRsT");f.value=v||"";all("[data-wdrs]").forEach(b=>b.onclick=()=>{cur=+b.dataset.wdrs;draw(f.value);if(cur===4)$("wdRsT").focus()})};
+ modal(t("wdRefT",W),"",[{l:t("cancel"),f:closeModal},{l:t("wdRef"),c:"p",f:async()=>{const s=cur===4?$("wdRsT").value.trim().replace(/\.$/,""):RS[cur];if(!s)return $("wdRsT").focus();const bt=[...all("#mbtn button")];bt.forEach(b=>b.disabled=true);
+  try{await admRpc("adm_word_refuse",{p_word:w,p_lang:l,p_reason:s})}catch(e){bt.forEach(b=>b.disabled=false);return toast(wdErr(e))}closeModal();toast(t("wdRefOk",W));admWd(true)}}]);draw()}
+function wdListH(W,max){const n=l=>W.filter(x=>x.lang===l).length;
+ return'<div class="wdLh"><b>'+esc(t(max?"wdLast":"wdL"))+"</b><span>🇬🇧 "+n("en")+" · 🇫🇷 "+n("fr")+"</span></div>"+(W.length?W.slice(0,max||400).map(x=>'<div class="wdW"><b>'+esc(x.word.toUpperCase())+"</b><span>"+wdFl(x.lang)+" "+esc(t(x.source==="report"?"wdSrcR":"wdSrcM"))+" · "+admAgo(x.at)+'</span><button class="btn" data-wdrm="'+x.lang+"|"+esc(x.word)+'">'+esc(t("wdRm"))+"</button></div>").join(""):'<p class="dnote">'+esc(t("wdEmpty"))+"</p>")}
+function wdRemove(w,l){const W=w.toUpperCase();modal(t("wdRm")+" "+W,t("wdRmQ",esc(W)),[{l:t("cancel"),f:closeModal},{l:t("wdRm"),c:"p",f:async()=>{closeModal();try{await admRpc("adm_word_remove",{p_word:w,p_lang:l})}catch(e){return toast(wdErr(e))}toast(t("wdRmOk",W));xwLoad(true);admWd(true)}}])}
+const wdAddH=W=>'<div class="wdF"><label for="wdW">'+esc(t("wdNew"))+'</label><input class="fi wdIn" id="wdW" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="seg">'+["en","fr"].map(l=>'<button class="btn'+(wdLg===l?" on":"")+'" data-wdl="'+l+'">'+wdFl(l)+" "+esc(t(l==="en"?"wdEn":"wdFr"))+"</button>").join("")+'</div><div class="wdK" id="wdK"></div><div id="wdRcB"></div><button class="btn p mb" id="wdGo" disabled>'+esc(t("wdGo"))+"</button></div>"+wdListH(W,5);
+function wdAddBind(){const i=$("wdW");i.value=wdCk?wdCk.raw:"";i.oninput=()=>{$("wdGo").disabled=true;clearTimeout(wdTm);wdTm=setTimeout(wdCheck,300)};
+ all("[data-wdl]").forEach(b=>b.onclick=()=>{wdLg=b.dataset.wdl;all("[data-wdl]").forEach(x=>x.classList.toggle("on",x===b));wdCheck()});
+ $("wdGo").onclick=()=>{const c=wdCk;if(c&&c.can){wdCk=null;wdAccept(c.w,c.l,c.today>0&&c.rc,$("wdGo"))}};wdCheck()}
+async function wdCheck(){const i=$("wdW"),K=$("wdK");if(!i||!K)return;const tok=++wdTok,raw=i.value,w=norm(raw.trim()).toLowerCase(),l=wdLg,go=$("wdGo"),RB=$("wdRcB"),P=(c,ic,s)=>'<p class="'+c+'"><i>'+ic+"</i>"+esc(s)+"</p>";
+ wdCk={raw,w,l,can:false,rc:true};go.disabled=true;RB.innerHTML="";if(!w){K.innerHTML="";return}if(!/^[a-z]{2,10}$/.test(w)){K.innerHTML=P("n","✗",t("wdFmtKo"));return}
+ const h0=P("y","✓",w.toUpperCase()+" · "+t("wdFmt",w.length));K.innerHTML=h0+P("m","…",t("wdLd"));let d=null,ck=null,er="";try{d=await loadDict(l)}catch(e){}try{ck=await admRpc("adm_word_check",{p_word:w,p_lang:l})}catch(e){er=wdErr(e)}
+ if(tok!==wdTok)return;const inB=xwBase(d,w),ad=!!(ck&&ck.added),n=ck?ck.today|0:0;
+ K.innerHTML=h0+(inB?P("n","✗",t("wdIn")):ad?P("n","✗",t("wdAdded")):P("y","✓",t("wdOut")))+(er?P("n","!",er):P("m","·",n?t("wdTd",n):t("wdTd0"))+(ck.reports|0?P("m","·",t("wdRp",ck.reports|0)):""));
+ wdCk.can=!inB&&!ad&&!er;wdCk.today=n;go.disabled=!wdCk.can;
+ if(wdCk.can&&n){RB.innerHTML='<button class="wdSw on" role="switch" aria-checked="true"><span>'+esc(t("wdRc",n))+"</span><i></i></button>";RB.firstChild.onclick=e=>{const b=e.currentTarget;wdCk.rc=!wdCk.rc;b.classList.toggle("on",wdCk.rc);b.setAttribute("aria-checked",wdCk.rc)}}}
+
+// ----- 4) one streak and averages for each daily round -----
+// Computed from the results kept on the phone (31 days), then from the account's game log. Both languages count as the same round.
+// These streaks have no freezes; the general streak (at least one round a day) doesn't change.
+const AVM=["l","c","j","w"],avGm=e=>dfIs(e.g)?"j":e.g;
+// {l:{day:value},…}: word length, gap (null = no answer), 1/0, words found; undefined = started but not finished
+function avData(){const O={l:{},c:{},j:{},w:{}},S=getD(),td=pToday();
+ for(const day in S){if(day>td)continue;Object.keys(S[day]||{}).sort((a,b)=>DG.includes(b)-DG.includes(a)).forEach(g=>{const m=DGM[g],e=S[day][g];if(!O[m]||!e||day in O[m])return;const r=+e.r||0;O[m][day]=!e.done?undefined:m==="c"?r>=9999?null:r:m==="j"?r>0?1:0:r})}
+ // the log gives the end of the round: the day is that of its start
+ plGet().forEach(e=>{const m=avGm(e);if(e.m!=="d"||!O[m])return;const day=pDay(e.a-(e.s||0)*1000);if(day>td||day in O[m])return;O[m][day]=m==="c"?e.v==null?null:+e.v:m==="j"?e.v>0?1:0:+e.v||0});
+ return O}
+function avSer(A){let best=0,run=0,prev=null;Object.keys(A).sort().forEach(d=>{run=prev&&addDay(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d});return{cur:prev&&prev>=addDay(pToday(),-1)?run:0,best}}
+function avAvg(A,n){const from=n?addDay(pToday(),-(n-1)):"";return avg(Object.keys(A).filter(d=>d>=from&&A[d]!=null).map(d=>A[d]))}
+const avFmt=(m,x,long)=>x==null?"—":m==="j"?pc(Math.round(x*1000),1000):long&&m==="l"?t("avLet",nf(x)):long&&m==="w"?t("avOn",nf(x)):nf(x),avDay=n=>n?t(n===1?"a3D1":"a3DN",n):t("av0");
+const AVIC='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+a3Ser=(o=>function(){const m=DGM[rkG];if(!m)return o.apply(this,arguments);try{const A=avData()[m],s=avSer(A),c=(ic,a,b,v)=>'<button class="serB" data-av>'+ic+'<span class="avX"><b>'+esc(a)+"</b><small>"+esc(b)+"</small></span><em>"+esc(v)+"</em>"+PMCHV+"</button>";
+ return c(FLM,t("avS"),t("a3SerR",avDay(s.best)),avDay(s.cur))+c(AVIC,t("av"+m),t("av30"),avFmt(m,avAvg(A,30),true))}catch(e){return o.apply(this,arguments)}})(a3Ser);
+$("rkSer").addEventListener("click",e=>{if(!e.target.closest("[data-av]"))return;const O=avData(),R=pmGames().map(g=>[esc(pmName(g)),DGM[g]]);
+ modal(t("avT"),'<div class="avM"><h3>'+t("avSt")+"</h3>"+stb(["",t("avCur"),t("avBest")],R.map(([n,m])=>{const s=avSer(O[m]);return[n,avDay(s.cur),avDay(s.best)]}))+'<p class="dnote">'+t("avSn")+"</p><h3>"+t("avAv")+"</h3>"+
+  stb(["",t("avH7"),t("avH30"),t("avHA")],R.map(([n,m])=>[n].concat([7,30,0].map(k=>avFmt(m,avAvg(O[m],k))))))+'<p class="dnote">'+t("avLeg")+"</p></div>",[{l:t("close"),c:"p",f:closeModal}])});
+// rounds played on another phone arrive with the account's data: the cards are then drawn again
+let avAt=0,avId=null;
+rank=(o=>function(){const r=o.apply(this,arguments);try{if(ME&&SESS&&DGM[rkG]&&(avId!==ME.id||Date.now()-avAt>120000)){avAt=Date.now();avId=ME.id;
+ Promise.all([syncAcc(),plSync()]).then(()=>{if(tbOpen("rankP")&&DGM[rkG])$("rkSer").innerHTML=a3Ser()}).catch(()=>{})}}catch(e){}return r})(rank);
+// ----- rules -----
+T.fr.rL+="<p>🚩 Un mot refusé à tort ? Avec un compte, touche « Signaler ce mot » sous le résultat : il sera vérifié, et ajouté s'il existe.</p>";
+T.en.rL+="<p>🚩 Word wrongly rejected? With an account, tap “Report this word” under the result: it will be checked, and added if it exists.</p>";
+T.fr.rDx+="<p>📈 <b>Séries et moyennes</b> : chaque épreuve a aussi sa propre série (sans gel) et ta moyenne des 30 derniers jours, sous son classement. Touche-les pour voir toutes tes épreuves.</p>";
+T.en.rDx+="<p>📈 <b>Streaks and averages</b>: each round also has its own streak (no freezes) and your average over the last 30 days, below its leaderboard. Tap them to see all your rounds.</p>";
 applyLang();
 </script></body></html>
