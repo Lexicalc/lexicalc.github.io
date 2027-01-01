@@ -5540,5 +5540,147 @@ T.fr.rL+="<p>🚩 Un mot refusé à tort ? Avec un compte, touche « Signaler ce
 T.en.rL+="<p>🚩 Word wrongly rejected? With an account, tap “Report this word” under the result: it will be checked, and added if it exists.</p>";
 T.fr.rDx+="<p>📈 <b>Séries et moyennes</b> : chaque épreuve a aussi sa propre série (sans gel) et ta moyenne des 30 derniers jours, sous son classement. Touche-les pour voir toutes tes épreuves.</p>";
 T.en.rDx+="<p>📈 <b>Streaks and averages</b>: each round also has its own streak (no freezes) and your average over the last 30 days, below its leaderboard. Tap them to see all your rounds.</p>";
+// ===================== BADGES AND SMALL TOUCHES (January 2027) =====================
+// 1) Ten badges, worked out from the results already saved (badge_data), so past feats count. A tier earned is never lost (badge_save).
+//    Adding a tier later: at the END of a list, never in the middle. The database keeps tiers 1 to 4.
+// 2) Turn-based match: what is needed to win before the Final Sprint, and the live score during it. 3) Word Hunt: example words from 3 letters.
+Object.assign(T.fr,{bgT:"Badges",bgMine:"Mes badges",bgOf:"/ 10 badges",bgOfP:"{n} sur 10",bgNear:"Tout près du but",bgC1:"blanc",bgC2:"bronze",bgC3:"argent",bgC4:"or",
+ bgG0:"Partie du jour",bgG1:"Avec tes amis",bgG2:"Ton compte",bgMax:"Terminé",bgGot:"Gagné",bgLeft:"encore {n}",bgWon:"gagné",bgWonD:"gagné le {n}",bgNever:"Un palier gagné ne se perd jamais.",
+ bgNew:"Nouveau badge !",bgUp:"Palier supérieur !",bgMany:"{n} nouveautés pour tes badges !",bgFirst:"Les badges arrivent !",bgFirst1:"Tes exploits passés comptent aussi. Voici ce que tu as déjà gagné :",bgNext:"Palier {n} · prochain à {m}",bgDone:"Badge terminé",bgUpTo:"Tu passes au palier {n} !",bgMore:"et {n} de plus",
+ bgGo:"Continuer",bgGst:"Les badges se gagnent avec un compte. Crée ton compte (c'est gratuit) ou connecte-toi : tes exploits seront récompensés !",bgErr:"Badges indisponibles pour l'instant : vérifie ta connexion internet.",bgLd:"Calcul de tes badges…",bgSql:"🔧 Admin : le script « badges » n'a pas encore été lancé dans Supabase.",
+ bgNsj:"Série de jours",bgSsj:"Jours de suite avec au moins une épreuve",bgUsj:"{n} jours",bgNej:"Épreuves jouées",bgSej:"Toutes épreuves du jour confondues",bgNjc:"Journée complète",bgSjc:"Les 4 épreuves faites le même jour",
+ bgNdx:"Dix sur dix",bgSdx:"Un mot de 10 lettres à Chasse aux mots",bgNsf:"Sans faute",bgSsf:"8 mots sur 8 au Sprint final",bgNhv:"Haute voltige",bgShv:"Le compte exact quand il faut 5 calculs",
+ bgNvj:"Victoires du jour",bgSvj:"1er d'une épreuve jouée aussi par un ami",bgNvd:"Duelliste",bgSvd:"Duels et matchs gagnés contre tes amis",bgNam:"Bien entouré",bgSam:"Des amis dans ta liste",bgNbv:"Bienvenue",bgSbv:"Ton compte Lexicalc est créé",
+ bgUfois:"{n} fois",bgU1:"1 fois",bgUam:"{n} amis",bgUam1:"1 ami",bgUej:"{n} épreuves",bgLast1:"Plus que 1 pour « {n} »",bgLastN:"Plus que {m} pour « {n} »",
+ hvY:"Haute voltige !",hvYs:"Ce tirage demandait 5 calculs, le maximum. Bravo !",hvYn:"Ce tirage demandait 5 calculs. Réussites : {n}, prochain palier à {m}.",hvYx:"Ce tirage demandait 5 calculs. Réussites : {n}.",hvN:"Tirage Haute voltige",hvNs:"Celui-ci demandait 5 calculs, le maximum. Trouve le compte exact un jour comme celui-ci pour gagner le badge !",
+ tgP1:"# point",tgPN:"# points",tgB:"Tu as {a} de retard. Il te faut {b} de plus que {n} au Sprint final pour gagner ({c} pour égaliser).",tgBT:"Tu as {a} de retard : seul un Sprint final parfait, avec 0 point pour {n}, t'offrirait l'égalité.",tgBX:"Tu as {a} de retard : même un Sprint final parfait ne suffira pas. Plus que l'honneur à sauver !",
+ tgE:"Égalité parfaite : le Sprint final décidera tout ! Marque plus de points que {n} pour gagner.",tgA1:"Tu as 1 point d'avance : fais au moins aussi bien que {n} au Sprint final pour gagner.",tgA:"Tu as {a} d'avance : tu gagnes même si {n} te bat de {b} au Sprint final ({c} d'écart = égalité).",tgAT:"Tu as {a} d'avance : tu ne peux plus perdre ! Seul un Sprint final parfait de {n}, avec 0 point pour toi, donnerait une égalité.",tgAX:"Tu as {a} d'avance : la victoire est assurée !"});
+Object.assign(T.en,{bgT:"Badges",bgMine:"My badges",bgOf:"/ 10 badges",bgOfP:"{n} out of 10",bgNear:"Almost there",bgC1:"white",bgC2:"bronze",bgC3:"silver",bgC4:"gold",
+ bgG0:"Daily puzzle",bgG1:"With friends",bgG2:"Your account",bgMax:"Complete",bgGot:"Earned",bgLeft:"{n} to go",bgWon:"earned",bgWonD:"earned {n}",bgNever:"A tier you've earned is never lost.",
+ bgNew:"New badge!",bgUp:"Next tier!",bgMany:"{n} updates to your badges!",bgFirst:"Badges are here!",bgFirst1:"Your past feats count too. Here's what you've already earned:",bgNext:"Tier: {n} · next at {m}",bgDone:"Badge complete",bgUpTo:"You've reached the {n} tier!",bgMore:"and {n} more",
+ bgGo:"Continue",bgGst:"You need an account to earn badges. Create one (it's free) or log in, and your feats will be rewarded!",bgErr:"Badges aren't available right now: check your internet connection.",bgLd:"Working out your badges…",bgSql:"🔧 Admin: the badges script hasn't been run in Supabase yet.",
+ bgNsj:"Daily streak",bgSsj:"Days in a row with at least one round",bgUsj:"{n} days",bgNej:"Rounds played",bgSej:"All daily rounds together",bgNjc:"Full day",bgSjc:"All 4 rounds played on the same day",
+ bgNdx:"Ten out of ten",bgSdx:"A 10-letter word in Word Hunt",bgNsf:"Flawless",bgSsf:"8 words out of 8 in the Final Sprint",bgNhv:"High wire",bgShv:"Hit the target when it takes 5 steps",
+ bgNvj:"Daily wins",bgSvj:"1st in a round a friend also played",bgNvd:"Duellist",bgSvd:"Duels and matches won against friends",bgNam:"In good company",bgSam:"Friends in your list",bgNbv:"Welcome",bgSbv:"Your Lexicalc account is ready",
+ bgUfois:"{n} times",bgU1:"Once",bgUam:"{n} friends",bgUam1:"1 friend",bgUej:"{n} rounds",bgLast1:"Just 1 more for “{n}”",bgLastN:"Just {m} more for “{n}”",
+ hvY:"High wire!",hvYs:"This draw took 5 steps, the maximum. Well done!",hvYn:"This draw took 5 steps. Successes: {n}, next tier at {m}.",hvYx:"This draw took 5 steps. Successes: {n}.",hvN:"A High wire draw",hvNs:"This one took 5 steps, the maximum. Hit the target on a day like this to earn the badge!",
+ tgP1:"# point",tgPN:"# points",tgB:"You're {a} behind. You need {b} more than {n} in the Final Sprint to win ({c} to tie).",tgBT:"You're {a} behind: only a perfect Final Sprint, with 0 points for {n}, would give you a tie.",tgBX:"You're {a} behind: even a perfect Final Sprint won't be enough. Play for pride!",
+ tgE:"Dead heat: the Final Sprint decides it all! Score more than {n} to win.",tgA1:"You're 1 point ahead: do at least as well as {n} in the Final Sprint to win.",tgA:"You're {a} ahead: you win even if {n} beats you by {b} in the Final Sprint ({c} apart = a tie).",tgAT:"You're {a} ahead: you can't lose now! Only a perfect Final Sprint from {n}, with 0 points for you, would make it a tie.",tgAX:"You're {a} ahead: victory is guaranteed!"});
+
+(()=>{const st=document.createElement("style");st.textContent=`
+.h3t{grid-template-columns:repeat(3,minmax(0,1fr))}#bgB{position:relative;overflow:visible}#bgB[data-wn]::after{content:attr(data-wn);position:absolute;top:-8px;right:-5px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ko);color:#fff;font-size:13px;font-weight:900;line-height:24px;text-align:center;box-sizing:border-box}
+.bgI{flex:0 0 auto;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;letter-spacing:0}.bgI.no{border:2px dashed #b9ab92;background:#f6f0e5;color:#7a7468}
+.bgS{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--in);border-radius:16px;padding:14px 16px;margin:0 0 14px}.bgS>span{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:800;white-space:nowrap}.bgS>span b{font-size:40px;line-height:44px;font-weight:900;color:var(--acD)}
+.bgS div{display:flex;gap:6px}.bgS small{display:flex;flex-direction:column;align-items:center;gap:5px;width:40px;font-size:12px;font-weight:800;color:#5d616c}.bgS small i{width:22px;height:20px;border-radius:6px;box-sizing:border-box}
+@media(max-width:374px){.bgS{padding:12px;gap:8px}.bgS>span b{font-size:32px}.bgS>span{font-size:14px;gap:5px}.bgS div{gap:3px}.bgS small{width:38px;font-size:11px}}
+.bgN{display:flex;flex-direction:column;gap:8px;width:100%;background:var(--card);border:2px solid var(--mu);border-radius:16px;padding:12px 14px;margin:0 0 14px;font:inherit;color:inherit;text-align:left;cursor:pointer}.bgN>span{display:flex;justify-content:space-between;font-size:14px;font-weight:900}.bgN>span:first-child b:first-child{color:#7a5208}.bgN>strong{font-size:16px;line-height:21px;font-weight:800}
+.bgBa{display:block;height:7px;border-radius:4px;background:var(--in);margin-top:3px;overflow:hidden}.bgBa i{display:block;height:100%;border-radius:4px;background:var(--ac)}.bgN .bgBa{height:9px;border-radius:5px;margin:0}.bgN .bgBa i{background:var(--mu)}
+.bgH{margin:18px 2px 8px;font-size:17px;font-weight:900;color:var(--acD);text-align:left}
+.bgR{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px 13px 12px;margin:0 0 8px;border:1px solid var(--ln);border-radius:16px;background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}.bgX{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bgX>span:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bgX b{font-size:16px;font-weight:900}.bgX em{font-style:normal;font-size:13px;font-weight:900;white-space:nowrap}.bgX em.ok{color:#14713f}.bgX small{font-size:13px;line-height:17px;font-weight:700;color:#5d616c}
+.bgW{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.bgW h3{margin:8px 0 0;font-size:22px;font-weight:900;color:var(--acD)}.bgW p{margin:0;font-size:16px;line-height:23px;font-weight:700}.bgW .bgK{background:var(--in);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:900}.bgU{display:flex;align-items:center;gap:18px;color:var(--mut);font-size:26px}
+.bgG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;width:100%}.bgG span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;line-height:16px;font-weight:800}
+.bgT{display:flex;flex-direction:column;gap:8px;width:100%}.bgT div{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:12px;padding:9px 12px}.bgT div.y{background:var(--in);border-color:var(--in)}.bgT b{flex:1;text-align:left;font-size:16px;font-weight:900}.bgT span{font-size:14px;font-weight:800;color:#5d616c}.bgT .y span{color:#14713f}.bgW .dnote{font-size:14px;margin:0}
+#pBg{display:block;width:100%;border:1px solid var(--ln);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--sh);padding:13px 14px 17px;margin:0 0 16px;font:inherit;color:inherit;text-align:left;cursor:pointer}#pBg.hide{display:none}#pBg>span{display:flex;align-items:center}#pBg>span:first-child{justify-content:space-between;font-size:18px;font-weight:900}#pBg em{display:flex;align-items:center;gap:4px;font-style:normal;font-size:15px;font-weight:800;color:var(--acD)}#pBg>span+span{gap:10px;margin-top:12px;font-size:15px;font-weight:900;color:#5d616c}
+.hvB{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--mu);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-align:left}.hvB b{display:block;font-size:17px;font-weight:900}.hvB small{display:block;font-size:14px;line-height:19px;font-weight:700;color:#4f535e}
+.tbGoal{display:block;margin-top:8px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;color:var(--tx);font-weight:800;line-height:1.4}`;
+ document.head.appendChild(st)})();
+
+// ----- the badges -----  g: group · s: tiers (none = a single tier) · d: drawing · x: text on the tile · e: streak in days
+const BGI={flame:"M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1.500-2 .5-6 2-9.500z",cal:"M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",grid:"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM4 12h16M12 4v16",
+ cup:"M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8",duel:"M4 4l11 11M20 4L9 15M6 13l5 5M18 13l-5 5M4 20l3.500-3.500M20 20l-3.500-3.500",fr:"M5.500 8a3.500 3.500 0 1 0 7 0 3.500 3.500 0 1 0-7 0M2 20c0-3.600 3-6 7-6s7 2.400 7 6M16 4.500a3.500 3.500 0 0 1 0 7M18.500 14.500c2.200.8 3.500 2.800 3.500 5.500",
+ star:"M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3-5.600 3 1.200-6.200L3 9.500l6.300-.8z",medal:"M6.500 15a5.500 5.500 0 1 0 11 0 5.500 5.500 0 1 0-11 0M9 10L6 3M15 10l3-7M10 3l2 5 2-5"};
+const BGL=[{id:"sj",g:0,s:[7,30,100,365],d:"flame",e:1},{id:"ej",g:0,s:[100,500,1000,2500],d:"cal"},{id:"jc",g:0,s:[1,10,25,50],d:"grid"},{id:"dx",g:0,s:[1,10,25,50],x:"10"},{id:"sf",g:0,s:[1,10,25,50],x:"8/8"},{id:"hv",g:0,s:[1,3,5,10],x:"×5"},
+ {id:"vj",g:1,s:[1,10,50,100],d:"cup"},{id:"vd",g:1,s:[1,10,25,50],d:"duel"},{id:"am",g:1,s:[1,3,5,10],d:"fr"},{id:"bv",g:2,d:"star"}];
+const BGD={};BGL.forEach(b=>BGD[b.id]=b);
+const BGC=[["#ffffff","#b9ab92","#1d2433"],["#dc955a","#a8662f","#2c1605"],["#b9c1cd","#7d8896","#1d2433"],["#f2b134","#c48a1c","#3d2a05"],["#0f8b8d","#0a6466","#ffffff"]];
+const bgSvg=(d,n)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+BGI[d]+'"/></svg>';
+function bgTile(k,lv,n,bare){const b=BGD[k],c=BGC[b.s?lv-1:4],st="width:"+n+"px;height:"+n+"px;border-radius:"+Math.round(n*.24)+"px;font-size:"+Math.round(n*(String(b.x||"").length>2?.33:.38))+"px;"+(lv?"background:"+c[0]+";color:"+c[2]+";box-shadow:0 "+Math.max(2,Math.round(n*.07))+"px 0 "+c[1]+(c[0]==="#ffffff"?";border:1.5px solid "+c[1]:""):"");
+ return'<i class="bgI'+(lv?"":" no")+'" aria-hidden="true" style="'+st+'">'+(bare?"":b.d?bgSvg(b.d,Math.round(n*.56)):b.x)+"</i>"}
+const bgNm=k=>t("bgN"+k),bgNf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,L==="fr"?"\u202f":",");
+const bgUn=(b,n)=>b.e?t("bgUsj",bgNf(n)):b.id==="ej"?t("bgUej",bgNf(n)):b.id==="am"?t(n===1?"bgUam1":"bgUam",n):n===1?t("bgU1"):t("bgUfois",bgNf(n));
+// ----- data: BG = worked out now · phone: {list: tiers already shown, seen: tiers seen on the page} -----
+let BG=null,bgBusy=null,bgAt=0,bgDirty=true,bgDay="",bgNo=false,bgTo=null,bgTok=0;
+const bgKey=()=>"lxBg|"+(ME?ME.id:""),bgLoc=()=>{try{return JSON.parse(localStorage.getItem(bgKey())||"null")}catch(e){return null}},bgPut=o=>{try{localStorage.setItem(bgKey(),JSON.stringify(o))}catch(e){}};
+const bgMe=()=>!!(BG&&ME&&BG.id===ME.id),bgMax2=(a,b)=>{const o={...a};for(const k in b||{})if(BGD[k])o[k]=Math.max(o[k]||0,Math.min(4,b[k]|0));return o};
+const bgList=()=>bgMax2((bgLoc()||{}).list||{},bgMe()?BG.cur:{});
+// draws of the day that need 5 steps (from the day the difficulty has been set)
+const bgHv=day=>{try{return day>=SW_D&&ncDay(day)===5}catch(e){return false}};
+const bgNoFn=e=>/badge_data|schema cache|PGRST202|does not exist/i.test(String((e&&(e.message||""))||"")+String((e&&e.code)||""));
+function bgLoad(){if(bgBusy)return bgBusy;if(!ME||!sb||!SESS)return Promise.resolve(null);const id=ME.id;
+ bgBusy=(async()=>{try{
+  // today's results must have reached the database first
+  const td=pToday(),S=[];[td,addDay(td,-1)].forEach(d=>DG.forEach(g=>{const e=myD(d,g);if(e&&e.done&&!e.sent&&!acIsOff(d,g))S.push(sendMy(d,g))}));if(S.length)await Promise.race([Promise.all(S),wait(6000)]);
+  const r=await sb.rpc("badge_data");if(r.error)throw r.error;const D=r.data;if(!D||!ME||ME.id!==id)return null;bgNo=false;
+  const z=serGet(),hv=(D.ex||[]).map(x=>String(x).slice(0,10)).filter(bgHv),M={sj:{n:Math.max(z.best|0,z.cur|0),c:z.cur|0,at:{}},hv:{n:hv.length,at:{1:hv[0],3:hv[2],5:hv[4],10:hv[9]}},am:{n:D.am|0,at:{}},bv:{n:1,at:{1:D.created}}};
+  ["ej","jc","dx","sf","vj","vd"].forEach(k=>M[k]={n:(D[k]||{}).n|0,at:(D[k]||{}).at||{}});
+  const now={};BGL.forEach(b=>{const v=b.s?b.s.filter(x=>M[b.id].n>=x).length:1;if(v)now[b.id]=v});const cur=bgMax2(now,D.list);
+  const l=bgLoc(),first=!l&&!D.list;if(!first)bgPut({list:bgMax2((l||{}).list||{},D.list),seen:l?l.seen||{}:bgMax2({},D.list)});
+  BG={id,M,cur,first};bgAt=Date.now();bgDay=td;bgDirty=false;bgUI();return BG
+ }catch(e){if(bgNoFn(e))bgNo=true;bgAt=Date.now();return null}finally{bgBusy=null}})();return bgBusy}
+async function bgSave(list){if(!ME||!sb||!SESS)return;try{await sb.rpc("badge_save",{p_list:list})}catch(e){}}
+// shown: these tiers won't be announced again, on any phone
+function bgMark(seen){if(!bgMe())return;const l=bgLoc()||{list:{},seen:{}},n=bgMax2(l.list,BG.cur),ch=BG.first||JSON.stringify(n)!==JSON.stringify(l.list);BG.first=false;bgPut({list:n,seen:seen?n:l.seen||{}});if(ch)bgSave(n);bgUI()}
+// ----- home button (dot = new tiers not seen yet) and profile card -----
+$("rules").insertAdjacentHTML("afterend",'<button class="btn" id="bgB">'+bgSvg("medal",22)+"<span></span></button>");
+$("pFr").insertAdjacentHTML("beforebegin",'<button id="pBg" class="hide"></button>');
+function bgUI(){$("bgB").lastChild.textContent=t("bgT");const o=ME?bgList():{},s=(bgLoc()||{}).seen||{},n=ME?BGL.filter(b=>(o[b.id]||0)>(s[b.id]||0)).length:0;if(n)$("bgB").setAttribute("data-wn",n);else $("bgB").removeAttribute("data-wn");
+ const P=$("pBg"),a=BGL.filter(b=>o[b.id]).sort((x,y)=>(y.s?o[y.id]:0)-(x.s?o[x.id]:0));P.classList.toggle("hide",!a.length);if(a.length)P.innerHTML="<span>"+esc(t("bgMine"))+"<em>"+esc(t("bgOfP",a.length))+PMCHV+"</em></span><span>"+a.slice(0,5).map(b=>bgTile(b.id,o[b.id],40)).join("")+(a.length>5?"+"+(a.length-5):"")+"</span>"}
+// ----- windows -----
+const bgBt=()=>[{l:t("bgMine"),f:()=>{closeModal();openBg("home")}},{l:t("bgGo"),c:"p",f:closeModal}];
+function bgWin(k,from,lv){const b=BGD[k],mx=!b.s||lv>=b.s.length;
+ modal(t(from?"bgUp":"bgNew"),'<div class="bgW">'+(from?'<div class="bgU">'+bgTile(k,from,64)+"→"+bgTile(k,lv,104)+"</div>":bgTile(k,lv,112))+"<h3>"+esc(bgNm(k))+"</h3><p>"+esc(from?t("bgUpTo",t("bgC"+lv)):t("bgS"+k))+"</p>"+(b.s?'<span class="bgK">'+esc(mx?t("bgDone"):t("bgNext",t("bgC"+lv),bgNf(b.s[lv])))+"</span>":"")+"</div>",bgBt());setTimeout(a3Conf,250)}
+function bgWinN(a,first){modal(first?t("bgFirst"):t("bgMany",a.length),'<div class="bgW">'+(first?"<p>"+esc(t("bgFirst1"))+"</p>":"")+'<div class="bgG">'+a.slice(0,9).map(([k,,lv])=>"<span>"+bgTile(k,lv,58)+esc(bgNm(k))+"</span>").join("")+"</div>"+(a.length>9?"<p>"+t("bgMore",a.length-9)+"</p>":"")+"</div>",bgBt());setTimeout(a3Conf,250)}
+// one window at a time, only on a quiet screen, never during a game. A new account gets its Welcome badge after its first daily round.
+const BGQ=new Set(["home","soloP","dailyP","rankP","profP","recsP","mpMenu","tbMenu","chMenu"]);
+const bgQuiet=()=>{if(!$("modal").classList.contains("hide")||MP||document.visibilityState==="hidden")return false;const p=document.querySelector("main>.pg:not(.hide)");return!!p&&BGQ.has(p.id)};
+function bgPop(n){clearTimeout(bgTo);n=n|0;if(!bgMe())return;const l=(bgLoc()||{}).list||{},d=BGL.filter(b=>(BG.cur[b.id]||0)>(l[b.id]||0)).map(b=>[b.id,l[b.id]||0,BG.cur[b.id]]);
+ if(!d.length||(d.length===1&&d[0][0]==="bv"&&!BG.M.ej.n))return;if(!bgQuiet()){if(n<60)bgTo=setTimeout(()=>bgPop(n+1),1500);return}
+ const first=BG.first;bgMark(false);if(d.length===1)bgWin(d[0][0],d[0][1],d[0][2]);else bgWinN(d,first&&BG.M.ej.n>4)}
+function bgTick(){if(!ME||!sb||!SESS)return;const o=Date.now()-bgAt;if(bgMe()&&!(bgDirty&&o>4000)&&o<1800000&&bgDay===pToday())return bgPop(0);if(bgNo&&o<300000)return;bgLoad().then(r=>{if(r)setTimeout(()=>bgPop(0),900)})}
+// ----- the page -----
+document.querySelector("main").insertAdjacentHTML("beforeend",'<section id="badP" class="pg hide"><h2 id="bgH"></h2><div id="bgL"></div><button class="btn mb" id="bgBk" style="margin-top:16px"></button></section>');HBP.add("badP");
+let bgFrom="home";
+function openBg(from){bgFrom=from||"home";bgDraw();show("badP");window.scrollTo(0,0);const tok=++bgTok,ok=()=>tok===bgTok&&tbOpen("badP");if(bgMe()){bgMark(true)}
+ if(ME&&(!bgMe()||bgDirty||bgDay!==pToday()))bgLoad().then(()=>{if(!ok())return;if(bgMe())bgMark(true);bgDraw()})}
+function bgProg(b,o){const lv=o[b.id]||0,m=bgMe()?BG.M[b.id]:null;if(!b.s||lv>=b.s.length||!m)return{lv,max:lv>=(b.s||[1]).length};const n=b.e?m.c:m.n,g=b.s[lv];return{lv,n,g,p:Math.min(1,n/g)}}
+function bgDraw(){const B=$("bgL");$("bgH").textContent=t("bgT");$("bgBk").textContent=t("back");
+ if(!ME){B.innerHTML='<p class="dnote">'+esc(t("bgGst"))+'</p><button class="btn p mb" data-bga="pSu">'+esc(t("signup"))+'</button><button class="btn p mb" data-bga="pLi">'+esc(t("login"))+"</button>";return}
+ const o=bgList();if(!bgMe()&&!Object.keys(o).length){B.innerHTML='<p class="dnote">'+esc(t(bgNo&&admIs()?"bgSql":bgAt&&!bgBusy?"bgErr":"bgLd"))+"</p>";return}
+ const R=BGL.map(b=>({b,...bgProg(b,o)})),nr=R.filter(x=>x.p!=null&&x.p>=.5&&x.n<x.g).sort((x,y)=>y.p-x.p)[0],k=R.filter(x=>x.lv).length;
+ let h='<div class="bgS"><span><b>'+k+"</b>"+esc(t("bgOf"))+"</span><div>"+[1,2,3,4].map(i=>'<small><i style="background:'+BGC[i-1][0]+";border:1px solid "+BGC[i-1][1]+";box-shadow:0 2px 0 "+BGC[i-1][1]+'"></i>'+esc(t("bgC"+i))+"</small>").join("")+"</div></div>";
+ if(nr){const m=nr.g-nr.n;h+='<button class="bgN" data-bgk="'+nr.b.id+'"><span><b>'+esc(t("bgNear"))+"</b><b>"+bgNf(nr.n)+" / "+bgNf(nr.g)+"</b></span><strong>"+esc((m===1?t("bgLast1",bgNm(nr.b.id)):t("bgLastN",bgNm(nr.b.id),bgNf(m))))+'</strong><span class="bgBa"><i style="width:'+Math.round(nr.p*100)+'%"></i></span></button>'}
+ [0,1,2].forEach(g=>{h+='<h3 class="bgH">'+esc(t("bgG"+g))+"</h3>"+R.filter(x=>x.b.g===g).map(x=>'<button class="bgR" data-bgk="'+x.b.id+'">'+bgTile(x.b.id,x.lv,54)+'<span class="bgX"><span><b>'+esc(bgNm(x.b.id))+"</b>"+(x.max?'<em class="ok">'+esc(t(x.b.s?"bgMax":"bgGot"))+"</em>":x.p!=null?"<em>"+bgNf(x.n)+" / "+bgNf(x.g)+"</em>":"")+"</span><small>"+esc(t("bgS"+x.b.id))+"</small>"+(x.p!=null?'<span class="bgBa"><i style="width:'+Math.round(x.p*100)+'%"></i></span>':"")+"</span></button>").join("")});
+ B.innerHTML=h}
+function bgOne(k){const b=BGD[k],o=bgList(),lv=o[k]||0,m=bgMe()?BG.M[k]:null,at=v=>{const d=m&&m.at[v];return d?t("bgWonD",fmtDayS(String(d).slice(0,10),true)):t("bgWon")};
+ modal(bgNm(k),'<div class="bgW">'+bgTile(k,lv,88)+"<p>"+esc(t("bgS"+k))+"</p>"+'<div class="bgT">'+(b.s?b.s.map((v,i)=>{const y=i<lv,n=m?(b.e?m.c:m.n):null;return'<div class="'+(y?"y":"")+'">'+bgTile(k,i+1,30,1)+"<b>"+esc(bgUn(b,v))+"</b><span>"+esc(y?at(v):n==null?"":t("bgLeft",bgNf(Math.max(1,v-n))))+"</span></div>"}).join(""):'<div class="y">'+bgTile(k,1,30,1)+"<b>"+esc(t("bgGot"))+"</b><span>"+esc(at(1))+"</span></div>")+'</div><p class="dnote">'+esc(t("bgNever"))+"</p></div>",[{l:t("close"),c:"p",f:closeModal}])}
+$("bgL").addEventListener("click",e=>{const a=e.target.closest("[data-bga]"),k=e.target.closest("[data-bgk]");if(a)$(a.dataset.bga).click();else if(k)bgOne(k.dataset.bgk)});
+$("bgB").onclick=()=>openBg("home");$("pBg").onclick=()=>openBg("profP");$("bgBk").onclick=()=>{if(bgFrom==="profP")openProf(profFrom);else toHome()};
+onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(id==="home"||id==="profP")bgUI();if(id==="frP")bgDirty=true;if(BGQ.has(id))setTimeout(()=>{try{if(tbOpen(id))bgTick()}catch(e){}},1200)}catch(e){}return r})(onShow);
+setSess=(o=>async function(){const r=await o.apply(this,arguments);try{bgUI();if(tbOpen("home"))bgTick()}catch(e){}return r})(setSess);
+dFinish=(o=>function(){const r=o.apply(this,arguments);bgDirty=true;return r})(dFinish);
+tbEnd=(o=>function(){const r=o.apply(this,arguments);bgDirty=true;return r})(tbEnd);
+applyLang=(o=>function(){const r=o.apply(this,arguments);try{bgUI();if(tbOpen("badP"))bgDraw()}catch(e){}return r})(applyLang);
+// ----- Target Number of the day: a word about the draws that need 5 steps -----
+results=(o=>function(){const old=$("hvB");if(old)old.remove();let q=null;try{if(!over&&daily&&daily.g==="c"&&!mpr&&!tbx&&!acIsOff(daily.day,"c")&&bgHv(daily.day))q={ok:bv===tgt,n:bgMe()?BG.M.hv.n+1:0}}catch(e){}
+ const r=o.apply(this,arguments);try{const E=q&&document.querySelector("#end .ewc");if(E){const b=BGD.hv,lv=q.ok&&q.n?b.s.filter(x=>q.n>=x).length:0,nx=b.s[lv];
+  E.insertAdjacentHTML("beforebegin",'<div class="hvB" id="hvB">'+bgTile("hv",q.ok?Math.max(1,lv):0,52)+"<span><b>"+esc(t(q.ok?"hvY":"hvN"))+"</b><small>"+esc(!q.ok?t("hvNs"):!q.n?t("hvYs"):nx?t("hvYn",q.n,nx):t("hvYx",q.n))+"</small></span></div>")}}catch(e){}return r})(results);
+
+// ----- turn-based match: what it takes to win, as long as the player hasn't played the Final Sprint (28 points at most) -----
+function tbGoalH(m){try{const st=tbSt(m),N=st.length;if(!m||m.status!=="run"||m.tour!==N||st[N-1]!=="w"||m.my_done)return"";
+ const d=(m.my_score|0)-(m.opp_score|0),M=N===4?28:52,a=Math.abs(d),P=n=>t(n===1?"tgP1":"tgPN").replace("#",n),k=d<0?(a<M?"tgB":a===M?"tgBT":"tgBX"):d===0?"tgE":a===1?"tgA1":a<M?"tgA":a===M?"tgAT":"tgAX";
+ return'<span class="tbGoal">'+esc(t(k,m.opp_name).replace("{a}",P(a)).replace("{b}",P(d<0?a+1:a-1)).replace("{c}",P(a)))+"</span>"}catch(e){return""}}
+renderTbM=(o=>function(){const r=o.apply(this,arguments);try{const m=tbRow(tbCur),p=$("tbPB").querySelector(".mpw");if(m&&p&&tbTurn(m)&&!p.querySelector(".tbGoal"))p.insertAdjacentHTML("beforeend",tbGoalH(m))}catch(e){}return r})(renderTbM);
+// live score of the match during the Final Sprint
+gBoxes=(o=>function(g){const h=o.apply(this,arguments);try{if(tbx&&!(MP&&MP.R)&&g==="w"){if(tbx.b0==null){const m=tbRow(tbx.id);tbx.b0=m?m.my_score|0:0}
+ return h+'<div class="gbox sc"><small>'+t("gScore")+"</small><b>"+(tbx.b0+(score||0))+"</b></div>"}}catch(e){}return h})(gBoxes);
+// ----- Word Hunt: example words from 3 letters, without the short words we'd rather not suggest -----
+const NOEX=new Set("ass asses tit sex coon coons wog wogs spic spics jap japs jew jews homo homos hoe hoes lez lezz wop wops abo abos nazi nazis yid yids dago dagos pube pubes poo poos pee pees pimp smut caca pipi zizi nazie gyp gyps darky".split(" "));
+a3Ex=function(l,list,lg){const c={};l.forEach(x=>c[x]=(c[x]||0)+1);const by={};
+ for(const w of list){if(w.length<3||NOEX.has(w))continue;const k={...c};let ok=true;for(const ch of w){if(!k[ch]){ok=false;break}k[ch]--}if(ok)(by[w.length]=by[w.length]||[]).push(w)}
+ const CM=CMN[lg]||(CMN[lg]=new Set(Object.values(lg==="fr"?F:W).flat()));for(const n in by)by[n].sort((a,b)=>CM.has(b)-CM.has(a));return by};
+// ----- rules -----
+T.fr.rDx+="<p>🏅 <b>Badges</b> : tes exploits te font gagner des badges, du blanc à l'or. Un palier gagné ne se perd jamais. Il faut un compte.</p>";
+T.en.rDx+="<p>🏅 <b>Badges</b>: your feats earn you badges, from white to gold. A tier you've earned is never lost. You need an account.</p>";
 applyLang();
 </script></body></html>
