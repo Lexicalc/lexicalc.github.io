@@ -9,7 +9,8 @@
 <script>
   // Keeps the rest of the address (duel links, ?codes, #anchors) so nothing is lost
   var p = location.pathname.replace(/^\/lexicalc(?=\/|$)/i, "") || "/";
-  if (p === location.pathname) location.replace("https://lexicalc.github.io/"); // unknown page: home
+  if (/^\/fr\/?$/i.test(p)) location.replace("https://lexicalc.github.io/fr.html" + location.search + location.hash); // French address with a final slash
+  else if (p === location.pathname) location.replace("https://lexicalc.github.io/"); // unknown page: home
   else location.replace("https://lexicalc.github.io" + p + location.search + location.hash);
 </script>
 </head>

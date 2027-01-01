@@ -666,6 +666,7 @@ input,.fi{color:var(--tx)}
 <button class="btn mb" data-back data-t="back"></button></section>
 <section id="nwP" class="pg hide"><h2 id="nwH2">What's new</h2><div id="nwL"></div><button class="btn mb" data-back data-t="back" style="margin-top:8px"></button></section>
 <section id="setP" class="pg hide"><h2 data-t="setT"></h2>
+<div id="lxLgB" class="hide"><h3 data-t="lxLgT"></h3><div class="row"><button class="btn" data-lxl="fr">🇫🇷 Français</button><button class="btn" data-lxl="en">🇬🇧 English</button></div></div>
 <h3 data-t="a3LyT"></h3><div class="lyS" id="setLyR"></div>
 <h3 data-t="kbT" style="margin-top:22px"></h3><div class="lyS" id="setKbR"></div>
 <h3 data-t="nfH" style="margin-top:22px"></h3><div id="nfBox"></div>
@@ -823,13 +824,24 @@ Object.assign(T.en,{tagl:"The daily letters and numbers game",whatB:"❓ What is
 <p>Your scores are kept, you can add friends, compare your results with theirs and get notified when it's your turn. You can also play without an account, as a guest.</p>`,
  rD:`<p>Every day at midnight (French time), three new challenges: Word Hunt (30 seconds), Target Number (45 seconds) and Final Sprint (2 minutes).</p><p>The draw is the same for every player and each challenge can be played only once. For Word Hunt, the draw always contains at least one 10-letter word.</p><p>Leaderboards: Word Hunt by the longest word found, Target Number by the result closest to the target, Final Sprint by the number of words found. Ties are broken by time, to the hundredth of a second (time the word was submitted, time of the best calculation, time of the last word found).</p><p>Once you have played, the draw and the solutions appear below the leaderboard. If you haven't played yet, only the leaderboard is shown. Yesterday's draw and solutions are visible to everyone.</p><p>Leaderboards: you are ranked among your friends, and you can see what percentage of players you did better than that day. As a guest, you can play but your result is not ranked.</p>`});
 Object.assign(T.fr,{tagl:"Le jeu de lettres et de chiffres du jour",whatB:"❓ C'est quoi Lexicalc ?",whatT:"C'est quoi Lexicalc ?"});
-const ENO=true;let L="en";
+// ----- language: one game, two addresses (/ in English, /fr in French), one language at a time -----
+// GL = language of the game for this page load. Order: the account's language, the address used, the last language played, English.
+const LXQ=new URLSearchParams(location.search),LXS0=location.search,LXD=/^(en|fr)$/.test(LXQ.get("lang")||"")?LXQ.get("lang"):"",LXAPP=LXQ.has("app"),LXLINK=["ami","salon","defi","nf"].some(k=>LXQ.has(k))||location.hash.length>1;
+const GL=(()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ok=v=>v==="fr"||v==="en"?v:"";let a="",r;
+ try{const c=JSON.parse(g("fwacc")||"null");if(c&&g("fwauth"))a=ok(c.lang)}catch(e){}
+ const st=ok(g("lxlang"))||(g("lxNw2")||g("lxNw")||g("fwacc")?"en":""),al=LXD&&LXQ.has("ami")&&/^en/i.test(navigator.language||"")?"en":LXD;
+ r=a||(LXD&&!LXLINK&&!LXAPP?LXD:st||al||"en");
+ try{localStorage.setItem("lxlang",r)}catch(e){}
+ if(LXD||LXAPP)try{const u=new URLSearchParams(LXS0);u.delete("lang");u.delete("app");const q=u.toString();history.replaceState(null,"",location.pathname+(q?"?"+q:"")+location.hash)}catch(e){}
+ if(r==="fr")try{document.querySelector('link[rel="manifest"]').href="manifest-fr.json"}catch(e){}
+ return r})();
+const ENO=true;let L=GL;
 const $=id=>document.getElementById(id),t=(k,n,m)=>{let v=T[L][k];if(v==null)v=T.en[k];if(v==null)v=T.fr[k];if(v==null){try{console.warn("Missing text: "+k)}catch(e){}v=""}return String(v).replace("{n}",n).replace("{m}",m)},all=s=>document.querySelectorAll(s);
 const sh=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const scr=(w,r)=>{let l;do l=sh(w.split(""),r);while(l.join("")===w);return l};
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae");
 let dAuto=0;
-const show=id=>{if(ENO&&id==="dictP"){clearTimeout(dAuto);dAuto=setTimeout(()=>goDict("en"),0)}all(".pg").forEach(e=>e.classList.toggle("hide",e.id!==id));pgFx(id);onShow(id)};
+const show=id=>{if(ENO&&id==="dictP"){clearTimeout(dAuto);dAuto=setTimeout(()=>goDict(GL),0)}all(".pg").forEach(e=>e.classList.toggle("hide",e.id!==id));pgFx(id);onShow(id)};
 function icClean(){all(".mb.ic .mt>span:first-child").forEach(e=>{const v=e.textContent.replace(/^[^\p{L}\p{N}]+/u,"");if(v!==e.textContent)e.textContent=v})}
 applyLang=(f=>function(){f.apply(this,arguments);icClean()})(applyLang);
 var pgL=null;function pgFx(id){if(id===pgL)return;pgL=id;const e=document.getElementById(id);if(!e)return;e.classList.remove("pin");void e.offsetWidth;e.classList.add("pin")}
@@ -896,9 +908,9 @@ $("again").onclick=replay;$("next").onclick=()=>{if(tbx)return tbGoNext();if(cmx
 const DU={fr:"https://cdn.jsdelivr.net/npm/an-array-of-french-words@2/index.json",en:"https://cdn.jsdelivr.net/npm/an-array-of-english-words@2/index.json"};
 const ALL=new Set(Object.values(W).flat()),D={};
 async function loadDict(l){if(D[l])return D[l];let ok=true,set=new Set(l==="fr"?Object.values(F).flat():ALL);
- if(l==="fr"){const big=fetch(DU.fr).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{splB(a);return a}).catch(()=>null);
-  try{const r=await fetch("assets/dict-fr.txt");if(!r.ok)throw 0;const a=(await r.text()).split("\n");const z=new Set();for(const w of a){const n=norm(w.trim());if(/^[a-z]{2,10}$/.test(n))z.add(n)}if(z.size<1000)throw 0;set=z;big.catch(()=>{})}
-  catch(e){const a=await big;if(a){set=new Set();for(const w of a){const n=norm(w);if(/^[a-z]{2,10}$/.test(n))set.add(n)}}else ok=false}
+ if(l==="fr"){const bigF=()=>fetch(DU.fr).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+  try{const r=await fetch("assets/dict-fr.txt");if(!r.ok)throw 0;const a=(await r.text()).split("\n");const z=new Set();for(const w of a){const n=norm(w.trim());if(/^[a-z]{2,10}$/.test(n))z.add(n)}if(z.size<1000)throw 0;set=z}
+  catch(e){const a=await bigF();if(a){set=new Set();for(const w of a){const n=norm(w);if(/^[a-z]{2,10}$/.test(n))set.add(n)}}else ok=false}
   const d={set,list:[...set],ok};if(ok)D[l]=d;return d}
  // the game's own list first (checked, most common words first); the large online list is only a backup
  const rd=a=>{const z=new Set();for(const w of a){const n=norm(String(w).trim());if(/^[a-z]{2,10}$/.test(n))z.add(n)}if(z.size<1000)throw 0;return z};
@@ -910,8 +922,10 @@ const badW=w=>BADW.has(w)||BADR.some(r=>w.startsWith(r));
 function usW(w,s){if(USW.has(w))return true;let m=w.match(/^(.{3,})(iz|yz)(e|es|ed|er|ers|ing|ation|ations)$/);if(m&&s.has(m[1]+(m[2]==="iz"?"is":"ys")+m[3]))return true;
  for(const[a,b]of[["or","our"],["ors","ours"],["ored","oured"],["oring","ouring"]])if(w.endsWith(a)&&!w.startsWith("tenor")&&s.has(w.slice(0,-a.length)+b))return true;
  m=w.match(/^(.+?e)l(ed|ing|er|ers)$/);if(m&&s.has(m[1]+"ll"+m[2]))return true;return w.endsWith("log")&&s.has(w+"ue")}
-loadDict=(o=>async function(l){const d=await o(l);if(l==="en"&&d&&!d.lx){d.list=d.list.filter(w=>!badW(w)&&!usW(w,d.set));d.lx=1}return d})(loadDict);
-async function goDict(l){clearTimeout(dAuto);if(ENO)l="en";dl=l;if(dfIs(mode)&&!party)return startDf(mode);$("dst").textContent=t("loading");all("[data-d]").forEach(b=>b.disabled=true);dict=await loadDict(l);all("[data-d]").forEach(b=>b.disabled=false);party?runStep():mode==="w"?startW():startL()}
+loadDict=(o=>async function(l){const d=await o(l);if(l==="en"&&d&&!d.lx){d.list=d.list.filter(w=>!badW(w)&&!usW(w,d.set));d.lx=1}
+ if(l==="fr"&&d&&!d.lx){const a=d.list;let i=a.length-1;while(i>0&&a[i]>=a[i-1])i--;if(a.length-i>100&&a.length-i<1500)d.list=a.slice(0,i);d.lx=1}// last block of the French file = rude words
+ return d})(loadDict);
+async function goDict(l){clearTimeout(dAuto);if(ENO)l=GL;dl=l;if(dfIs(mode)&&!party)return startDf(mode);$("dst").textContent=t("loading");all("[data-d]").forEach(b=>b.disabled=true);dict=await loadDict(l);all("[data-d]").forEach(b=>b.disabled=false);party?runStep():mode==="w"?startW():startL()}
 function lock(b){["ok","del","clr","shuf","skip","ans"].forEach(id=>$(id).disabled=b);locked=b}
 const mx=()=>mode==="w"?rounds[queue[cur]].w.length:10;
 function gameUI(){lock(false);msg("");ghOn();$("skip").classList.toggle("hide",mode==="l"||!!(mpr&&mpr.g==="a")||!!cmx);$("clr").classList.toggle("hide",mode!=="l"&&mode!=="w");$("clr").parentNode.classList.toggle("lw",mode==="l");if(mode!=="l")$("lend").classList.add("hide");show("gm");draw()}
@@ -1019,8 +1033,8 @@ function results(why,html){if(over)return;if(mpr)return mpEnd(why,html);if(tbx)r
  wRulB(!!(party&&!last&&party.steps[party.i+1]==="w"));
  $("drk").classList.toggle("hide",!daily);$("dShr2").classList.toggle("hide",!daily);if(daily){$("again").classList.add("hide");dFinish();const o=myD(daily.day,daily.g),m=DGM[daily.g];if(o){$("ptot").textContent=t("pD")+(L==="fr"?" : ":": ")+rkVal(m,{result:o.r,detail:o.x},true)+(rkNo(m,{result:o.r})?"":" · "+fmtT(o.t));$("ptot").classList.remove("hide")}}chAfter()}
 const SB={url:"https://lcodabmspxwccdcbspsv.supabase.co",key:"sb_publishable_0aRNa2OvMdssaBsBNmA-XQ_d5jqXKlw"};
-let daily=null,rkG="le",rkO=0,rkTok=0,rkScope="friends";const CMN={};
-const DG=ENO?["le","c","we"]:["lf","le","c","wf","we"],DGM={lf:"l",le:"l",c:"c",wf:"w",we:"w"},DGL={lf:"fr",le:"en",wf:"fr",we:"en"},DUR={l:"s30",c:"s45",w:"s120",t:"s30",k:"s30",u:"s30",s:"s30"};
+let daily=null,rkG=GL==="fr"?"lf":"le",rkO=0,rkTok=0,rkScope="friends";const CMN={};
+const DG=GL==="fr"?["lf","c","wf"]:["le","c","we"],DGM={lf:"l",le:"l",c:"c",wf:"w",we:"w"},DGL={lf:"fr",le:"en",wf:"fr",we:"en"},DUR={l:"s30",c:"s45",w:"s120",t:"s30",k:"s30",u:"s30",s:"s30"};
 const WORST={l:{r:0,x:"",t:30000},c:{r:9999,x:"",t:45000},w:{r:0,x:"",t:120000},t:{r:0,x:"",t:30000},k:{r:0,x:"",t:30000},u:{r:0,x:"",t:30000},s:{r:0,x:"",t:30000}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DK="fwdaily";
@@ -1126,13 +1140,13 @@ async function solL(day,g,tok){const d=genDaily(day,g),lg=DGL[g],dc=await loadDi
  for(let n=9;n>=5;n--){const a=pick(n).slice(0,6);if(a.length)h+='<p style="margin:6px 0 2px">'+t("lets",n)+'</p><div class="wl">'+a.map(w=>wdH(w,lg)).join("")+"</div>"}
  $("lsol").innerHTML=h+wdHint()}
 let sb=null,SESS=null,ACC=null,ME=null,authReady=false,authFrom="intro",profFrom="home",recov=false,bye=false,syncing=false,FRL=null,frTok=0;
-const RED=location.origin+location.pathname;
+const RED=location.origin+location.pathname,LXU=GL==="fr"?RED.replace(/[^/]*$/,"")+"fr":RED;// links sent from the French version open the French address
 const QH=new URLSearchParams((location.hash||"").replace(/^#/,"")+"&"+(location.search||"").replace(/^\?/,""));
 const HT=QH.get("type"),HE=QH.get("error_description")||QH.get("error"),HM=QH.get("message");
 if(HT==="recovery")recov=true;
 function cacheAcc(){try{return JSON.parse(localStorage.getItem("fwacc")||"null")}catch(e){return null}}
-function putAcc(){try{ACC?localStorage.setItem("fwacc",JSON.stringify({id:ACC.id,pseudo:ACC.pseudo,email:ACC.email,code:ACC.code||""})):localStorage.removeItem("fwacc")}catch(e){}}
-(()=>{const c=cacheAcc();let has=false;try{has=!!localStorage.getItem("fwauth")}catch(e){}if(c&&has)ACC={id:c.id,email:c.email||"",pseudo:c.pseudo,pending:0}})();
+function putAcc(){try{ACC?localStorage.setItem("fwacc",JSON.stringify({id:ACC.id,pseudo:ACC.pseudo,email:ACC.email,code:ACC.code||"",lang:ACC.lang||""})):localStorage.removeItem("fwacc")}catch(e){}}
+(()=>{const c=cacheAcc();let has=false;try{has=!!localStorage.getItem("fwauth")}catch(e){}if(c&&has)ACC={id:c.id,email:c.email||"",pseudo:c.pseudo,pending:0,lang:c.lang||""}})();
 function loadSB(){if(!SB.url){ACC=null;authReady=true;renderIntro();return}
  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=initAuth;s.onerror=()=>{authReady=true;renderIntro();hashNote()};document.head.appendChild(s)}
 async function initAuth(){
@@ -1212,7 +1226,7 @@ $("npGo").onclick=()=>busy("npGo",async()=>{const pw=$("npPw").value;am("npMsg",
 $("suGo").onclick=()=>busy("suGo",async()=>{if(authFrom==="intro")unlockA();const em=$("suMail").value.trim(),ps=cleanPs($("suPs").value),pw=$("suPw").value;am("suMsg","");
  if(!em||!ps||!pw)return am("suMsg",t("eFill"));if(!okMail(em))return am("suMsg",t("eMail"));if(ps.length>12)return am("suMsg",t("ePs"));if(pw.length<6)return am("suMsg",t("ePw6"));if(!sb)return am("suMsg",t("eOff"));
  const f=await sb.rpc("pseudo_free",{p_pseudo:ps});if(f.error)return am("suMsg",errT(f.error));if(f.data===false)return am("suMsg",t("ePsTaken"));
- const r=await sb.auth.signUp({email:em,password:pw,options:{data:{pseudo:ps},emailRedirectTo:RED}});
+ const r=await sb.auth.signUp({email:em,password:pw,options:{data:{pseudo:ps,lang:GL},emailRedirectTo:RED}});
  if(r.error)return am("suMsg",/database error/i.test(r.error.message||"")?t("ePsTaken"):errT(r.error));
  const u=r.data&&r.data.user;if(u&&Array.isArray(u.identities)&&!u.identities.length)return am("suMsg",t("eExists"));
  try{localStorage.setItem("fwpseudo",ps)}catch(e){}$("suPw").value="";
@@ -1261,7 +1275,7 @@ $("frAdd").onclick=()=>busy("frAdd",async()=>{const v=cleanPs($("frIn").value);i
  else{const r=await sb.rpc("friend_add",{p_pseudo:v});if(r.error)return am("frMsg",errT(r.error));st=r.data}
  const M=FRM[st]||["eGen",0];if(st==="sent"||st==="accepted")nfAskSoon();am("frMsg",t(st==="notfound"&&/^\d{6}$/.test(c)?"frNfC":M[0],who),!!M[1]);if(M[1])$("frIn").value="";loadFr()});
 $("frCopy").onclick=async()=>{if(!ME||!ME.code)return;try{await navigator.clipboard.writeText(ME.code);toast(t("frCopied"))}catch(e){modal(t("frCodeT"),'<p class="qrc">'+fmtCode(ME.code)+"</p>",[{l:t("close"),c:"p",f:closeModal}])}};
-$("frInv").onclick=async()=>{if(!ME||!ME.code)return;const url=RED+"?ami="+ME.code,txt=t("frShareT",ME.pseudo,fmtCode(ME.code));
+$("frInv").onclick=async()=>{if(!ME||!ME.code)return;const url=LXU+"?ami="+ME.code,txt=t("frShareT",ME.pseudo,fmtCode(ME.code));
  if(navigator.share){try{await navigator.share({title:"Lexicalc",text:txt,url});return}catch(e){if(e&&e.name==="AbortError")return}}
  try{await navigator.clipboard.writeText(txt+"\n"+url);toast(t("mpCopied"))}catch(e){modal(t("frInv"),"<p>"+esc(txt)+'</p><p style="word-break:break-all">'+esc(url)+"</p>",[{l:t("close"),c:"p",f:closeModal}])}};
 function frClrLink(){frIn0=null;try{localStorage.removeItem("fwfrin")}catch(e){}renderIntro()}
@@ -2237,7 +2251,7 @@ function mpConnect(code,host){return new Promise(res=>{let done=false,synced=fal
   }else if((st==="CHANNEL_ERROR"||st==="TIMED_OUT")&&!M.trk)fin("err")})})}
 function mpSend(ev,p){try{MP.ch.send({type:"broadcast",event:ev,payload:p})}catch(e){}}
 function mpPush(quiet){const R=MP.R;R.v++;if(R.bz&&R.ph==="play"&&R.d&&dfIs(R.d.g))dfFresh(R);mpSend("st",R);MP.rt=performance.now();if(!quiet)mpRender()}
-function mpInitHost(){const n=mpNm();MP.R={c:MP.code,v:0,ph:"setup",scr:"modes",mo:null,ty:null,dl:null,hid:MID,hn:n,pl:{[MID]:{n,a:ME?1:0,tot:0,on:1,np:0}},rid:0,i:0,st:[],ids:[],d:null,ld:[],nv:0,nc:0,last:null,gid:""};wakeOn();mpPres();mpPush()}
+function mpInitHost(){const n=mpNm();MP.R={c:MP.code,gl:GL,v:0,ph:"setup",scr:"modes",mo:null,ty:null,dl:null,hid:MID,hn:n,pl:{[MID]:{n,a:ME?1:0,tot:0,on:1,np:0}},rid:0,i:0,st:[],ids:[],d:null,ld:[],nv:0,nc:0,last:null,gid:""};wakeOn();mpPres();mpPush()}
 function mpOnState(p){clearTimeout(MP.wst);const prev=MP.R;if(prev&&p.v<=prev.v)return;MP.R=p;MP.rt=performance.now();mpRender(prev)}
 const mpOnIds=()=>Object.keys(MP.R.pl).filter(id=>id===MID||MP.R.pl[id].on);
 const mpGuests=()=>Object.keys(MP.R.pl).filter(id=>id!==MID&&MP.R.pl[id].on).length;
@@ -2268,7 +2282,7 @@ function mpStopAsk(){modal(t("mpStop"),"<p>"+t("mpStopQ")+"</p>",[{l:t("no"),f:c
 $("mpLeave").onclick=mpLeaveAsk;$("mrLeave").onclick=mpLeaveAsk;$("mwLeave").onclick=()=>MP&&MP.host?mpStopAsk():mpLeaveAsk();
 const SHI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
 const QRI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm-3 3h3v2h-3zm5-6h3v3h-3zm1 6h2v2h-2z"/></svg>';
-const mpUrl=()=>RED+"?salon="+MP.code;
+const mpUrl=()=>LXU+"?salon="+MP.code;
 function mpHead(){const n=Object.values(MP.R.pl).filter(x=>x.on).length;
  return'<div class="room"><small>'+t("mpCode")+'</small><b class="rc">'+fmtCode(MP.code)+'</b><div class="row"><button class="btn" data-mpa="share">'+SHI+t("mpShare")+'</button><button class="btn" data-mpa="qr">'+QRI+t("mpQR")+'</button><button class="btn" data-mpa="pl" aria-label="'+t("mpPl")+'">👥 '+n+"</button></div></div>"}
 function mpHeadRefresh(){all(".mpHead").forEach(e=>e.innerHTML=MP&&MP.R?mpHead():"")}
@@ -2310,8 +2324,8 @@ $("mpBody").onclick=e=>{const i=e.target.closest("[data-info]");if(i){const k=i.
  if(k==="back")R.scr=R.scr==="ready"&&R.mo==="p"?"rounds":R.scr==="ready"?(R.mo==="q"?"quick":"orig"):R.scr==="dict"?(R.mo==="o"?"orig":R.mo==="g"?"gp":"quick"):"modes";
  else if(R.scr==="modes"){R.mo=k;R.scr=k==="o"?"orig":k==="g"?"gp":k==="p"?"rounds":"quick"}
   else if(R.scr==="rounds"){R.nr=+k.slice(1)||5;R.ty="p";R.dl=null;R.scr="ready"}
- else if(R.scr==="orig"){R.ty=k;R.dl="en";R.scr="ready"}
- else if(R.scr==="quick"){R.ty=k;R.dl=k==="c"||k==="k"?null:"en";R.tq=mptDef(k);R.scr="ready"}
+ else if(R.scr==="orig"){R.ty=k;R.dl=GL;R.scr="ready"}
+ else if(R.scr==="quick"){R.ty=k;R.dl=k==="c"||k==="k"?null:GL;R.tq=mptDef(k);R.scr="ready"}
  else if(R.scr==="dict"){R.dl=k;R.scr="ready"}
  mpPush()};
 function mpLaunch(){const R=MP.R;if(!mpGuests())return;R.sp=0;R.tm=R.mo==="q"&&mptK(R.ty)?(MPT[mptK(R.ty)].includes(R.tq)?R.tq:MPT[mptK(R.ty)][0]):null;R.gid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);R.st=R.mo==="o"?(R.ty==="n"?mkNS():mkQS()):R.mo==="g"?(R.ty==="n"?mkGPN():mkGPQ()):R.mo==="p"?[]:[R.ty];R.i=0;
@@ -2497,7 +2511,7 @@ function chAfter(){const b=$("chBox");b.innerHTML="";if(!chl||party||daily||mpr|
  const o=chBuild();if(chOk({...o,n:o.n||"?"}))b.innerHTML=ME?'<h3 class="ct">'+t("chSend")+'</h3><p class="dnote">'+t("chSendS")+"</p>"+chBtns([["friends",t("daFrB"),"p"],["send",t("daLinkB"),""]]):'<button class="btn p mb" data-ch="send"><span>'+t("chSend")+'</span><small class="sub">'+t("chSendS")+"</small></button>"}
 async function shareLink(txt,url){if(navigator.share){try{await navigator.share({title:"Lexicalc",text:txt,url});return true}catch(e){if(e&&e.name==="AbortError")return false}}
  try{await navigator.clipboard.writeText(txt+"\n"+url);toast(t("chCopied"))}catch(e){modal(t("mpShare"),"<p>"+esc(txt)+'</p><p style="word-break:break-all">'+esc(url)+"</p>",[{l:t("close"),c:"p",f:closeModal}])}return true}
-const chUrl=o=>RED+"?defi="+chEnc(o);
+const chUrl=o=>LXU+"?defi="+chEnc(o);
 function chAskName(then){modal(t("mpNameT"),"<p>"+t("chNameH")+"</p>"+mIn("mA","text",t("mpNamePh"),mpNm())+mMsg,[{l:t("cancel"),f:closeModal},{l:t("ok"),c:"p",f:()=>{const v=cleanPs($("mA").value);if(!v||v.length>12)return am("mMsg",t("mpNameE"));try{localStorage.setItem("fwmname",v)}catch(e){}closeModal();chWho();if(then)then()}}]);$("mA").maxLength=12}
 function chShareOut(o){return shareLink(t("chShareT",t("m"+o.g.toUpperCase()),o.s+" "+t("pts")),chUrl(o))}
 async function chSendNow(){if(!chl||!chl.res||chl.opp)return;if(!mpNm())return chAskName(chSendNow);const o=chBuild();
@@ -2577,10 +2591,10 @@ function mpPickAct(k){const R=MP.R;if(R.mo!=="p")return;
  if(k==="endnow")return modal(t("cuEnd"),"<p>"+t("cuEndQ")+"</p>",[{l:t("no"),f:closeModal},{l:t("yes"),c:"p",f:()=>{closeModal();if(MP&&MP.host&&MP.R.ph==="res"){MP.pk=null;MP.R.ph="end";mpPush()}}}]);
  if(R.ph!=="pick"&&R.ph!=="res")return;
  if(k==="pkback"){MP.pk=null;return mpResShow()}
- if(k.startsWith("pk-")){let g=k.slice(3);if(g==="r")g=["c","l","w","t","k","u","s"][Math.floor(Math.random()*7)];if(!mptK(g))return mpPickGo(g,"en",null);MP.pk=g;MP.pkt=mptDef(g);return mpResShow()}
+ if(k.startsWith("pk-")){let g=k.slice(3);if(g==="r")g=["c","l","w","t","k","u","s"][Math.floor(Math.random()*7)];if(!mptK(g))return mpPickGo(g,GL,null);MP.pk=g;MP.pkt=mptDef(g);return mpResShow()}
  if(!MP.pk)return;const d=k.slice(3);
  if(/^tm-/.test(d)){MP.pkt=+d.slice(3);mptSave(MP.pk,MP.pkt);return mpResShow()}
- if(d==="go")mpPickGo(MP.pk,"en",MP.pkt)}
+ if(d==="go")mpPickGo(MP.pk,GL,MP.pkt)}
 function mpPickGo(g,d,tm){const R=MP.R;if(R.ph==="res")R.i++;else if(R.ph!=="pick")return;R.st[R.i]=g;if(g!=="c"&&g!=="k")R.dl=d;R.tm=mptK(g)&&typeof tm==="number"?tm:null;R.sp=0;MP.pk=null;mpRound()}
 
 Object.assign(T.fr,{pX:"Les défis",dX:"30 secondes par défi",dfH:"Les défis : 30 secondes, une seule réponse, 7 points si c'est juste.",mT:"Défi thème",mK:"Défi calcul mental",nT:"Défi thème",nK:"Défi calcul mental",
@@ -3096,7 +3110,7 @@ Object.assign(T.en,{
  tbWaitRes:"{n}'s answers will appear once they have played this turn.",tbFast:"⚡ faster",
  dM:"live or at your own pace"});
 const tbxL=()=>t("tbStg",tbx?tbx.opp:"");
-var TBL=null,tbTok=0,tbCur=null,tbx=null,tbDet=null,tbFrs=null,tbNw={f:null,k:"q",l:"en"},tbTA=0;
+var TBL=null,tbTok=0,tbCur=null,tbx=null,tbDet=null,tbFrs=null,tbNw={f:null,k:"q",l:GL},tbTA=0;
 const TBD=3*86400000,TBDF=["t","k","u","s"],TBMAX=2;
 const tbMine=()=>ME&&TBL&&TBL.id===ME.id&&TBL.rows?TBL.rows:null;
 const tbRow=id=>(tbMine()||[]).find(x=>x.id===id)||null;
@@ -3144,9 +3158,9 @@ function renderTb(){const a=tbMine(),el=$("tbL");if(!a){el.innerHTML='<p class="
  el.innerHTML=h||'<p class="dnote">'+t(TBL.err?"tbErr":"tbNone")+"</p>"}
 $("tbL").onclick=e=>{const b=e.target.closest("[data-tbm]");if(b)openTbM(b.dataset.tbm)};
 $("tbNew").onclick=openTbNew;$("tbNBack").onclick=openTb;
-async function openTbNew(){if(!ME||!needSb())return;{const a=tbMine();if(a&&a.filter(x=>x.status==="run"||x.status==="invite").length>=TBMAX)return modal(t("tbT"),"<p>"+esc(t("tbFull"))+"</p>",[{l:t("ok"),c:"p",f:closeModal}])}tbNw={f:null,k:"q",l:"en"};am("tbNMsg","");tbFrs=null;drawTbNew();show("tbNewP");
- try{const r=await sb.rpc("friend_list");if(r.error)throw r.error;tbFrs=(r.data||[]).filter(x=>x.state==="friend")}catch(e){tbFrs=[];am("tbNMsg",errT(e))}if(tbOpen("tbNewP"))drawTbNew()}
-function drawTbNew(){const f=tbFrs;$("tbFrL").innerHTML=!f?'<p class="dnote">'+t("frLoad")+"</p>":f.length?f.map(x=>'<div class="fr'+(tbNw.f===x.id?" on":"")+'" data-tf="'+x.id+'"><span>'+esc(x.pseudo)+"</span></div>").join(""):'<p class="dnote">'+t("tbFrNone")+'</p><button class="btn mb" id="tbFrGo">'+esc(t("frSee"))+"</button>";
+async function openTbNew(){if(!ME||!needSb())return;{const a=tbMine();if(a&&a.filter(x=>x.status==="run"||x.status==="invite").length>=TBMAX)return modal(t("tbT"),"<p>"+esc(t("tbFull"))+"</p>",[{l:t("ok"),c:"p",f:closeModal}])}tbNw={f:null,k:"q",l:GL};am("tbNMsg","");tbFrs=null;drawTbNew();show("tbNewP");
+ try{const r=await lxFrL();if(r.error)throw r.error;tbFrs=(r.data||[]).filter(x=>x.state==="friend")}catch(e){tbFrs=[];am("tbNMsg",errT(e))}if(tbOpen("tbNewP"))drawTbNew()}
+function drawTbNew(){const f=tbFrs;$("tbFrL").innerHTML=!f?'<p class="dnote">'+t("frLoad")+"</p>":f.length?f.map(x=>'<div class="fr'+(tbNw.f===x.id?" on":"")+'" data-tf="'+x.id+'"><span>'+esc(x.pseudo)+"</span></div>").join(""):'<p class="dnote">'+t("tbFrNone")+'</p><button class="btn mb" id="tbFrGo">'+esc(t("frSee"))+"</button>";$("tbFrL").innerHTML+=lxFrN(f);
  all("[data-tk]").forEach(b=>b.classList.toggle("on",b.dataset.tk===tbNw.k));all("[data-tl]").forEach(b=>b.classList.toggle("on",b.dataset.tl===tbNw.l));$("tbSend").disabled=!(f&&f.length)}
 $("tbFrL").onclick=e=>{if(e.target.closest("#tbFrGo")){profFrom="mpMenu";return openFr()}const b=e.target.closest("[data-tf]");if(!b)return;tbNw.f=b.dataset.tf;am("tbNMsg","");drawTbNew()};
 all("[data-tk]").forEach(b=>b.onclick=()=>{tbNw.k=b.dataset.tk;drawTbNew()});all("[data-tl]").forEach(b=>b.onclick=()=>{tbNw.l=b.dataset.tl;drawTbNew()});
@@ -3154,7 +3168,7 @@ $("tbSend").onclick=()=>busy("tbSend",async()=>{if(!tbNw.f)return am("tbNMsg",t(
  const id=await tbCreate(tbNw.f,tbNw.k,tbNw.l,nm,"tbNMsg");if(id){await tbLoad();openTbM(id)}});
 async function tbCreate(f,k,l,nm,msgId){const r=await sb.rpc("tb_create",{p_friend:f,p_kind:k,p_dict:l});if(r.error)throw r.error;const x=(r.data||[])[0]||{};
  if(x.status==="ok"&&x.id){toast(t("tbSent",nm));nfAskSoon();return x.id}
- const m=x.status==="full"?t("tbFull"):x.status==="fullfr"?t("tbFullFr",nm):x.status==="notfriend"?t("tbNotFr",nm):x.status==="auth"?t("eAuth"):t("eGen");
+ const m=x.status==="full"?t("tbFull"):x.status==="fullfr"?t("tbFullFr",nm):x.status==="notfriend"?t("tbNotFr",nm):x.status==="lang"?t("lxFrX",nm):x.status==="auth"?t("eAuth"):t("eGen");
  if(msgId)am(msgId,m);else modal(t("tbT"),"<p>"+esc(m)+"</p>",[{l:t("ok"),c:"p",f:closeModal}]);return null}
 async function openTbM(id,quiet){tbCur=id;const m=tbRow(id);if(!m){if(!quiet){await tbLoad();if(!tbRow(id))return openTb()}else return}
  if(!tbDet||tbDet.id!==id)tbDet=null;renderTbM();if(!tbOpen("tbP"))show("tbP");
@@ -3185,7 +3199,7 @@ $("tbPBtn").onclick=e=>{const b=e.target.closest("[data-tba]");if(!b)return;cons
  if(k==="dec")return ask("tbDeclineQ",async()=>{const r=await sb.rpc("tb_answer",{p_match:m.id,p_ok:false});if(r.error)throw r.error;await tbLoad();openTb()});
  if(k==="cancel")return ask("tbCancelQ",leave);
  if(k==="aband")return ask("tbAbandonQ",leave);
- if(k==="rev")return go(async()=>{const id=await tbCreate(m.opp,"q","en",nm);if(id){await tbLoad();openTbM(id)}})};
+ if(k==="rev")return go(async()=>{const id=await tbCreate(m.opp,"q",GL,nm);if(id){await tbLoad();openTbM(id)}})};
 async function busy2(b,f){if(b.disabled)return;b.disabled=true;try{await f()}catch(e){modal(t("oops"),"<p>"+esc(errT(e))+"</p>",[{l:t("ok"),c:"p",f:closeModal}])}finally{b.disabled=false}}
 function tbPts(st,a,b){return st.split("").map((g,i)=>{const x=a&&a[i],y=b&&b[i];if(!TBDF.includes(g))return[x&&!x.z?x.p|0:0,y&&!y.z?y.p|0:0];
  const ox=!!(x&&x.ok),oy=!!(y&&y.ok),tx=x&&x.t!=null?x.t:1e9,ty=y&&y.t!=null?y.t:1e9;return[ox&&(!oy||tx<=ty)?7:0,oy&&(!ox||ty<=tx)?7:0]})}
@@ -3298,11 +3312,11 @@ function daUI(){if(pgOn("chMenu"))chList();else if(pgOn("chP")&&chCur){const e=c
 setInterval(()=>{if(document.visibilityState!=="visible"||!ME||(chl&&chl.opp&&!chl.fin))return;if(["home","mpMenu","chMenu","chP"].some(pgOn))daLoad()},60000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ME&&["home","mpMenu","chMenu","chP"].some(pgOn))daLoad()});
 async function daPick(o,from){if(!ME||!needSb())return;daO=o;daFrom=from;daSel=new Set();daFrs=null;am("daMsg","");daDraw();show("daP");
- try{const r=await sb.rpc("friend_list");if(r.error)throw r.error;daFrs=(r.data||[]).filter(x=>x.state==="friend")}catch(e){daFrs=[];am("daMsg",errT(e))}if(pgOn("daP"))daDraw()}
+ try{const r=await lxFrL();if(r.error)throw r.error;daFrs=(r.data||[]).filter(x=>x.state==="friend")}catch(e){daFrs=[];am("daMsg",errT(e))}if(pgOn("daP"))daDraw()}
 function daWas(){const e=daO&&chFind(daO.i);return new Set((e&&e.fr||[]).map(x=>x.u))}
 function daDraw(){const o=daO,f=daFrs,dn=daWas(),av=f?f.filter(x=>!dn.has(x.id)):[];
  $("daS").innerHTML='<div class="pcard"><div class="pn">'+t("m"+o.g.toUpperCase())+'</div><div class="pm">'+(o.d?t("dic"+o.d)+" · ":"")+o.s+" "+t("pts")+" · "+esc(chSum(o.g,o))+"</div></div>";
- $("daL").innerHTML=!f?'<p class="dnote">'+t("frLoad")+"</p>":f.length?f.map(x=>{const w=dn.has(x.id);return'<div class="fr'+(w?" off":daSel.has(x.id)?" on":"")+'" data-da="'+x.id+'"><span>'+esc(x.pseudo)+"</span>"+(w?"<small>"+t("daWas")+"</small>":"")+"</div>"}).join(""):'<p class="dnote">'+t("tbFrNone")+'</p><button class="btn mb" id="daFrGo">'+esc(t("frSee"))+"</button>";
+ $("daL").innerHTML=!f?'<p class="dnote">'+t("frLoad")+"</p>":f.length?f.map(x=>{const w=dn.has(x.id);return'<div class="fr'+(w?" off":daSel.has(x.id)?" on":"")+'" data-da="'+x.id+'"><span>'+esc(x.pseudo)+"</span>"+(w?"<small>"+t("daWas")+"</small>":"")+"</div>"}).join(""):'<p class="dnote">'+t("tbFrNone")+'</p><button class="btn mb" id="daFrGo">'+esc(t("frSee"))+"</button>";$("daL").innerHTML+=lxFrN(f);
  $("daAll").classList.toggle("hide",av.length<2);$("daAll").textContent=t(av.length&&av.every(x=>daSel.has(x.id))?"daNone":"daAll");
  $("daGo").textContent=daSel.size>1?t("daGoN",daSel.size):t("daGo");$("daGo").disabled=!daSel.size}
 $("daL").onclick=e=>{if(e.target.closest("#daFrGo")){profFrom="mpMenu";return openFr()}const b=e.target.closest("[data-da]");if(!b||b.classList.contains("off"))return;
@@ -3314,7 +3328,7 @@ $("daGo").onclick=()=>busy("daGo",async()=>{if(!daSel.size)return am("daMsg",t("
  if(rows.some(x=>x.status==="auth"))return am("daMsg",t("eAuth"));if(!rows.length||rows.some(x=>x.status==="bad"))return am("daMsg",t("eGen"));
  const nm=id=>{const x=(daFrs||[]).find(z=>z.id===id);return x?x.pseudo:"?"},ok=rows.filter(x=>x.status==="ok"||x.status==="already"),ko=rows.filter(x=>x.status!=="ok"&&x.status!=="already");
  if(ok.length){nfAskSoon();const e=chRecOut(o);e.fr=e.fr||[];ok.forEach(x=>{if(!e.fr.some(z=>z.u===x.friend))e.fr.push({u:x.friend,n:nm(x.friend),st:"wait"})});chSave(e)}
- if(ko.length){daSel=new Set(ko.map(x=>x.friend));daDraw();return am("daMsg",(ok.length?t(ok.length>1?"daSentN":"daSent1",ok.length>1?ok.length:nm(ok[0].friend))+" ":"")+ko.map(x=>t(x.status==="fullfr"?"daFull":"tbNotFr",nm(x.friend))).join(" "))}
+ if(ko.length){daSel=new Set(ko.map(x=>x.friend));daDraw();return am("daMsg",(ok.length?t(ok.length>1?"daSentN":"daSent1",ok.length>1?ok.length:nm(ok[0].friend))+" ":"")+ko.map(x=>t(x.status==="fullfr"?"daFull":x.status==="lang"?"lxFrX":"tbNotFr",nm(x.friend))).join(" "))}
  toast(ok.length>1?t("daSentN",ok.length):t("daSent1",nm(ok[0].friend)));DAL=null;chView(chFind(o.i));daLoad()});
 function chDelAsk(e){if(!e||e.role!=="out"||(e.ans||[]).length||(e.fr||[]).some(f=>f.st==="done"))return;const pend=(e.fr||[]).some(f=>f.st==="wait"||f.st==="run");
  modal(t("daDelT"),"<p>"+t("daDelQ")+(pend?" "+t("daDelQF"):"")+"</p>",[{l:t("cancel"),f:closeModal},{l:t("daDelB"),c:"dng",f:async()=>{
@@ -4017,7 +4031,7 @@ kbApply();
 
 
 dfDraw=(o=>function(){const r=o.apply(this,arguments);try{if(kbGet()==="0")["dfA0","dfA1"].forEach(id=>{const e=$(id);if(e)e.setAttribute("inputmode","none")})}catch(e){}return r})(dfDraw);
-const GAME_URL="https://lexicalc.github.io/";
+const GAME_URL="https://lexicalc.github.io/"+(GL==="fr"?"fr":"");
 async function shareTxt(txt,okKey,title){if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==="AbortError")return}}
  try{await navigator.clipboard.writeText(txt);toast(t(okKey))}catch(e){modal(title,'<textarea readonly style="width:100%;height:220px;font:inherit;font-size:15px">'+esc(txt)+"</textarea>",[{l:t("close"),c:"p",f:closeModal}])}}
 const LXN0="2026-11-13";
@@ -4077,7 +4091,7 @@ $("discB").onclick=()=>{modal(t("discT"),"<p>"+t("discH")+"</p>"+qrSvg(GAME_URL)
  '<button class="btn p mb" id="discSh" style="font-size:17px;padding:14px">'+t("discShare")+'</button><button class="btn mb" id="discCp" style="font-size:17px;padding:14px">'+t("discCopy")+"</button>",[{l:t("close"),f:closeModal}]);
  $("discSh").onclick=()=>shareTxt(t("discTxt")+"\n"+GAME_URL,"discCopied",t("discT"));
  $("discCp").onclick=async()=>{try{await navigator.clipboard.writeText(GAME_URL);toast(t("discCopied"))}catch(e){modal(t("discT"),'<input class="fi" readonly value="'+GAME_URL+'" onfocus="this.select()">',[{l:t("close"),c:"p",f:closeModal}])}}};
-const lgUrl=p=>p+".html?lang="+L;
+const lgUrl=p=>(GL==="fr"?{privacy:"confidentialite","delete-account":"supprimer-compte"}[p]||p:p)+".html";
 all("[data-priv]").forEach(b=>b.onclick=()=>window.open(lgUrl("privacy"),"_blank","noopener"));
 all("[data-del]").forEach(b=>b.onclick=()=>window.open(lgUrl("delete-account"),"_blank","noopener"));
 function legalLang(){const e=$("suLg");if(e)e.innerHTML=esc(t("suLg")).replace("{a}",'<a href="'+lgUrl("privacy")+'" target="_blank" rel="noopener">').replace("{/a}","</a>")}
@@ -4233,7 +4247,7 @@ window.addEventListener("popstate",e=>{if(e.state&&e.state.nmg)return;clearTimeo
 document.addEventListener("pointerdown",()=>{clearTimeout(bkExitTo);bkPush()},true);
 
 var DY0="2026-11-17",DYT=["t","k","u"],DYC={},MDL=null,mdP="w";
-DG.splice(DG.indexOf("we"),0,"de");DGM.de="j";DGL.de="en";DUR.j="s30";WORST.j={r:0,x:"",t:30000};
+DG.splice(DG.length-1,0,GL==="fr"?"df":"de");DGM.de=DGM.df="j";DGL.de="en";DGL.df="fr";DUR.j="s30";WORST.j={r:0,x:"",t:30000};
 Object.assign(T.fr,{mJ:"Défi",dyNt:"Thème",dyNk:"Calcul mental",dyNu:"Mots gigognes",
  dyDt:"un thème et 10 lettres : forme deux mots du thème avec toutes les lettres.",dyDk:"un nombre puis cinq opérations, chacune appliquée au résultat précédent : donne le résultat final.",
  dyDu:"un nom propre et un nom commun à trouver avec leurs définitions : l'un utilise les 10 lettres, l'autre se cache dedans.",
@@ -4299,7 +4313,7 @@ dResult=(o=>function(){if(daily&&DGM[daily.g]==="j"){const f=dfx&&dfx.dly===dail
  return f.ok?{r:1,x:a,t:Math.max(0,Math.min(30000,Math.round(f.t||30000)))}:{r:0,x:a,t:30000}}return o.apply(this,arguments)})(dResult);
 startD=(o=>function(g){const day=pToday();if(DGM[g]!=="j"||myD(day,g))return o.apply(this,arguments);
  chl=null;chNav=false;dfNav=false;party=null;trn=null;dur={l:30,c:45};setMy(day,g,{...WORST.j,done:0,sent:0});daily={g,day,t0:0,lt:0,done:0};
- const ty=dyType(day);mode=ty;dl="en";closeModal();return startDf(ty)})(startD);
+ const ty=dyType(day);mode=ty;dl=DGL[g];closeModal();return startDf(ty)})(startD);
 rank=(o=>function(g,off){const r=o.apply(this,arguments);try{if(DGM[g]==="j"){const day=addDay(pToday(),-(off|0));$("rkD").textContent=day>=DY0||admIs()?dyName(dyType(day)):""}}catch(e){}return r})(rank);
 
 (()=>{const st=document.createElement("style");st.textContent=".mdt{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:4px 10px;margin:6px 0 10px}.mdh,.mdr{display:grid;grid-template-columns:26px minmax(0,1fr) 34px 34px 34px 50px;align-items:center;gap:4px;padding:10px 2px}.mdh{color:var(--mut);font-size:13px;border-bottom:1px solid var(--ln)}.mdh b{text-align:center;font-size:18px}.mdh small,.mdr small{text-align:right}.mdr{border-bottom:1px solid var(--ln);cursor:pointer}.mdr:last-child{border-bottom:0}.mdr>b{color:var(--mut)}.mdr span{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdr i{font-style:normal;text-align:center;font-weight:900;font-size:17px}.mdr i.z{opacity:.3}.mdr small{color:var(--mut);font-weight:700}.mdr.me{background:var(--in);border-radius:10px;border-bottom-color:transparent}.mdn{text-align:center;margin:0 0 4px}.mdhow{margin-top:10px}#mdTabs{display:flex}#mdTabs .btn{flex:1}";document.head.appendChild(st)})();
@@ -4443,7 +4457,7 @@ Object.assign(T.en,{pmH:"🏅 Medals",pmB:"🏅 Medal table for this round",pm7:
  ".pmr>small{display:flex;gap:10px;font-size:15px;color:var(--tx);font-weight:900}.pmm{white-space:nowrap}.pmm.z{opacity:.35}"+
  ".pmd{display:flex;gap:10px;align-items:baseline}.pmd small{flex:0 0 58px;color:var(--mut);font-weight:800}.pmd span{flex:1;min-width:0}.pme{font-style:normal;white-space:nowrap}"+
  "#rkPmL:empty{display:none}#rkPmL{margin-top:16px}#rkPmL h3{text-align:center}";document.head.appendChild(st)})();
-let pmG="le",pmN=7,pmFrom="rankP",pmBk=null,pmTok=0;try{HBP.add("pmP")}catch(e){}
+let pmG=DG[0],pmN=7,pmFrom="rankP",pmBk=null,pmTok=0;try{HBP.add("pmP")}catch(e){}
 const PMC={},PMCHV='<i class="chv"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i>';
 const pmGames=()=>dgOn(pToday()),pmName=g=>gNoEm(nameOf(g)),pmLast=()=>addDay(dEarly(),-1);
 async function pmFetch(g,from,to){const k=[g,from,to,ME?ME.id:""].join("|"),c=PMC[k];if(c&&Date.now()-c.at<90000)return c.v;
@@ -4458,7 +4472,7 @@ async function pmLoad(){const tok=++pmTok,g=pmG,to=pmLast(),from=addDay(to,-(pmN
  if(!sb){L0.innerHTML='<p class="dnote">'+t("pmErr")+"</p>";return}
  let rows;try{rows=await pmFetch(g,from,to)}catch(e){if(tok===pmTok)L0.innerHTML='<p class="dnote">'+t("pmErr")+"</p>";return}
  if(tok!==pmTok)return;
- const D0=g==="de"&&from<DY0?DY0:from,note=to<D0?t("pmNoDay"):t("pmCnt",fmtDayS(D0,true)+(to>D0?" – "+fmtDayS(to,true):""));
+ const D0=DGM[g]==="j"&&from<DY0?DY0:from,note=to<D0?t("pmNoDay"):t("pmCnt",fmtDayS(D0,true)+(to>D0?" – "+fmtDayS(to,true):""));
  const m={};rows.forEach(x=>{if(x.pos<1||x.pos>3)return;const o=m[x.pseudo]||(m[x.pseudo]={p:x.pseudo,a:0,b:0,c:0,me:false});o["abc"[x.pos-1]]++;if(x.me)o.me=true});
  const A=Object.values(m).sort((x,y)=>y.a-x.a||y.b-x.b||y.c-x.c||x.p.localeCompare(y.p));let pos=0;
  A.forEach((x,i)=>{if(!i||x.a!==A[i-1].a||x.b!==A[i-1].b||x.c!==A[i-1].c)pos=i+1;x.pos=pos});
@@ -4502,8 +4516,8 @@ Object.assign(T.en,{nwT:"What's new",nwAll:"All the news",nwOk:"Great!",nwNew:"N
  nwFHelp:"Blank line = new paragraph · **word** = bold · \"•\" at the start of a line for a list.",
  nwPv:"Preview",nwPub:"Publish",nwPubOk:"News published 📣",nwMiss:"The title or text is missing.",nwErr:"Failed. Check your connection, and that the Supabase news script has been run.",
  nwList:"Published from Admin",nwNone:"None yet.",nwDel:"Delete this news item?",nwDelOk:"News deleted",nwHist:"The welcome news is built into the game."});
-const NW0=[{d:"2026-11-29",e:"👋",t:"Welcome to Lexicalc!",b:"Lexicalc is the daily letters and numbers game. Here's how it works:\n\n• **Daily puzzle**: every day at midnight, your time, a new draw, the same for everyone: Word Hunt, Target Number, a challenge and Final Sprint. Compare your results with your friends and collect medals.\n• **Streak**: play at least one daily round each day to keep your 🔥 streak going. Missed a day? A ❄️ freeze saves your streak automatically. You earn 1 freeze for every 7 days in a row (2 at most), and **your first freeze is on us**!\n• **Play**: one tap for a quick round of Word Hunt or Target Number.\n• **Multiplayer**: play live with your friends, or at your own pace with duels and turn-based matches.\n\nHave fun, and see you tomorrow for the next Daily puzzle!"}];
-let NWS=[];try{NWS=JSON.parse(localStorage.getItem("lxNwC")||"[]")||[]}catch(e){NWS=[]}
+const NW0=GL==="fr"?[{d:"2026-11-29",e:"👋",t:"Bienvenue sur Lexicalc !",b:"Lexicalc, c'est le jeu de lettres et de chiffres du jour. Voici comment ça marche :\n\n• **La partie du jour** : chaque jour à minuit, un nouveau tirage, le même pour tout le monde : Chasse aux mots, Nombre cible, un défi et Sprint final. Compare tes résultats avec ceux de tes amis et gagne des médailles.\n• **La série** : joue au moins une épreuve du jour pour garder ta série 🔥. Un jour manqué ? Un gel ❄️ la sauve tout seul. Tu gagnes 1 gel tous les 7 jours d'affilée (2 au maximum), et **le premier est offert** !\n• **Jouer** : une touche pour lancer tout de suite une Chasse aux mots ou un Nombre cible.\n• **À plusieurs** : joue en direct avec tes amis, ou à ton rythme avec les duels et les matchs au tour par tour.\n\nAmuse-toi bien, et à demain pour la prochaine partie du jour !"}]:[{d:"2026-11-29",e:"👋",t:"Welcome to Lexicalc!",b:"Lexicalc is the daily letters and numbers game. Here's how it works:\n\n• **Daily puzzle**: every day at midnight, your time, a new draw, the same for everyone: Word Hunt, Target Number, a challenge and Final Sprint. Compare your results with your friends and collect medals.\n• **Streak**: play at least one daily round each day to keep your 🔥 streak going. Missed a day? A ❄️ freeze saves your streak automatically. You earn 1 freeze for every 7 days in a row (2 at most), and **your first freeze is on us**!\n• **Play**: one tap for a quick round of Word Hunt or Target Number.\n• **Multiplayer**: play live with your friends, or at your own pace with duels and turn-based matches.\n\nHave fun, and see you tomorrow for the next Daily puzzle!"}];
+const NWCK="lxNwC"+(GL==="fr"?"F":"");let NWS=[];try{NWS=JSON.parse(localStorage.getItem(NWCK)||"[]")||[]}catch(e){NWS=[]}
 function nwAll(){const a=NW0.map((x,i)=>({id:"h"+i,k:x.d+"|0"+String(i).padStart(3,"0"),d:x.d,e:x.e,t:x.t,b:x.b}))
   .concat(NWS.map(x=>({id:"s"+x.id,sid:x.id,k:String(x.day).slice(0,10)+"|"+x.created_at,d:String(x.day).slice(0,10),e:x.emoji,t:x.title,b:x.body})));
  return a.sort((p,q)=>p.k<q.k?1:p.k>q.k?-1:0)}
@@ -4521,7 +4535,7 @@ function nwPop(x){modal(x.t,'<div class="nwE">'+esc(x.e||"📣")+'</div><p class
 let NWL=null;
 function nwLoad(){if(NWL)return NWL;NWL=(async()=>{try{if(!sb||!navigator.onLine)return;
   const r=await sb.from("news").select("id,day,emoji,title,body,created_at").order("day",{ascending:false}).limit(300);if(r.error)throw r.error;
-  NWS=r.data||[];try{localStorage.setItem("lxNwC",JSON.stringify(NWS))}catch(e){}}catch(e){}finally{NWL=null;nwBadge();if(!$("nwP").classList.contains("hide"))nwRender()}})();return NWL}
+  NWS=r.data||[];try{localStorage.setItem(NWCK,JSON.stringify(NWS))}catch(e){}}catch(e){}finally{NWL=null;nwBadge();if(!$("nwP").classList.contains("hide"))nwRender()}})();return NWL}
 function nwRender(){const u=new Set(nwUnread().map(x=>x.id));
  $("nwL").innerHTML=nwAll().map((x,i)=>'<div class="nwC'+(i?"":" op")+'"><button class="nwH" data-nw="'+i+'"><span class="nwI">'+esc(x.e||"📣")+"</span><span class=\"nwM\"><b>"+esc(x.t)+"</b><small>"+esc(nwDate(x.d))+"</small></span>"+(u.has(x.id)?'<em class="nwN">'+t("nwNew")+"</em>":"")+'<i class="nwA">›</i></button><div class="nwX">'+nwHTML(x.b)+"</div></div>").join("")}
 function openNw(){$("nwH2").textContent=t("nwT");nwRender();show("nwP");nwReadAll();nwLoad()}
@@ -4549,9 +4563,9 @@ onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(id==="home"){nwBa
 // Admin: 📣 tab to publish
 (()=>{const tb=$("admTabs");if(!tb||tb.querySelector('[data-ad="nw"]'))return;const b=document.createElement("button");b.className="btn";b.dataset.ad="nw";b.textContent=t("nwAd");b.onclick=()=>admTab("nw");tb.appendChild(b)})();
 admTab=(o=>function(k){if(k!=="nw")return o.apply(this,arguments);ADT=k;all("#admTabs .btn").forEach(b=>b.classList.toggle("on",b.dataset.ad===k));admNw()})(admTab);
-function nwForm(){return{day:$("nwFd").value||pToday(),emoji:($("nwFe").value||"").trim()||"📣",title:$("nwFt").value.trim(),body:$("nwFb").value.trim()}}
+function nwForm(){return{day:$("nwFd").value||pToday(),emoji:($("nwFe").value||"").trim()||"📣",title:$("nwFt").value.trim(),body:$("nwFb").value.trim(),...lxNwL()}}
 async function admNw(){const el=$("admC");++ADTOK;
- el.innerHTML='<div class="nwF"><h3>'+t("nwFH")+'</h3><label for="nwFd">'+t("nwFd")+'</label><input class="fi" type="date" id="nwFd" value="'+pToday()+'">'+
+ el.innerHTML='<div class="nwF"><h3>'+t("nwFH")+'</h3>'+lxNwS()+'<label for="nwFd">'+t("nwFd")+'</label><input class="fi" type="date" id="nwFd" value="'+pToday()+'">'+
   '<label for="nwFe">'+t("nwFe")+'</label><input class="fi" id="nwFe" value="📣" maxlength="8">'+
   '<label for="nwFt">'+t("nwFt")+'</label><input class="fi" id="nwFt" maxlength="80">'+
   '<label for="nwFb">'+t("nwFb")+'</label><textarea class="fi" id="nwFb"></textarea><p class="dnote" style="margin-top:6px">'+t("nwFHelp")+"</p>"+
@@ -4565,7 +4579,7 @@ async function admNw(){const el=$("admC");++ADTOK;
 function nwAdmList(){const el=$("nwSL");if(!el)return;const a=nwAll().filter(x=>x.sid);
  el.innerHTML=a.length?a.map(x=>'<div class="nwS"><span><b>'+esc((x.e||"")+" "+x.t)+"</b><small>"+esc(nwDate(x.d))+'</small></span><button class="btn dng" data-nwd="'+x.sid+'" style="width:auto;padding:0 12px">🗑</button></div>').join(""):'<p class="dnote">'+t("nwNone")+"</p>";
  all("#nwSL [data-nwd]").forEach(b=>b.onclick=()=>modal(t("nwT"),"<p>"+t("nwDel")+"</p>",[{l:t("no"),f:closeModal},{l:t("nwDel").replace(/ .*/,""),c:"p",f:async()=>{closeModal();
-  try{const r=await sb.from("news").delete().eq("id",+b.dataset.nwd);if(r.error)throw r.error;NWS=NWS.filter(x=>x.id!==+b.dataset.nwd);try{localStorage.setItem("lxNwC",JSON.stringify(NWS))}catch(e){}toast(t("nwDelOk"))}catch(e){toast(t("nwErr"))}nwAdmList();nwBadge()}}]))}
+  try{const r=await sb.from("news").delete().eq("id",+b.dataset.nwd);if(r.error)throw r.error;NWS=NWS.filter(x=>x.id!==+b.dataset.nwd);try{localStorage.setItem(NWCK,JSON.stringify(NWS))}catch(e){}toast(t("nwDelOk"))}catch(e){toast(t("nwErr"))}nwAdmList();nwBadge()}}]))}
 
 // ----- ❄️ Streak freezes (replace the old shield) -----
 // 1 freeze given to everyone at launch (GZ0); +1 freeze every 7 days played in a row (2 at most);
@@ -4765,21 +4779,21 @@ Object.assign(T.en,{dfReN:"Tap 🔊 to listen again ({n} more times)",dfRe1:"Tap
 // ----- 📣 News: a more reliable window -----
 // 1) "New" is judged on the time it was sent, no longer on the date shown: a news item dated in the past is still new for everyone.
 // 2) The window no longer has a single chance at launch: it opens as soon as the home screen is free (3 in a row at most).
-const NW2K="lxNw2";let NWOK=false,NWC=0,NWHID=0,NWL2=null;NWG=true;// NWG: the old one-shot window is off
+const NW2K="lxNw2"+(GL==="fr"?"F":"");let NWOK=false,NWC=0,NWHID=0,NWL2=null;NWG=true;// NWG: the old one-shot window is off
 const nwCa=x=>{const z=x.sid!=null?NWS.find(y=>y.id===x.sid):null;return z?String(z.created_at||""):x.d+"T00:00:00"};
 nwSv=function(o){if(!o||o.tmp)return;try{localStorage.setItem(NW2K,JSON.stringify({t:o.t,r:o.r,u:o.u||[]}))}catch(e){}};
 nwSt=function(){let o=null;try{o=JSON.parse(localStorage.getItem(NW2K))}catch(e){}
  if(o&&typeof o.t==="string"&&Array.isArray(o.r)){if(!Array.isArray(o.u))o.u=[];return o}
  if(!NWOK)return{t:"9999",r:[],u:[],tmp:1};// news not loaded yet: nothing is new for now
- const S=nwAll().map(x=>({id:x.id,ca:nwCa(x)})).sort((a,b)=>a.ca<b.ca?1:a.ca>b.ca?-1:0);let old=null;try{old=JSON.parse(localStorage.getItem("lxNw"))}catch(e){}
+ const S=nwAll().map(x=>({id:x.id,ca:nwCa(x)})).sort((a,b)=>a.ca<b.ca?1:a.ca>b.ca?-1:0);let old=null;try{old=GL==="fr"?null:JSON.parse(localStorage.getItem("lxNw"))}catch(e){}
  if(old&&typeof old.b==="string"&&Array.isArray(old.r)){const U=nwAll().filter(x=>x.k>old.b&&!old.r.includes(x.id)).map(x=>x.id),seen=S.filter(z=>!U.includes(z.id));o={t:seen.length?seen[0].ca:"",r:[],u:U}}
  else o={t:S[1]?S[1].ca:"",r:[],u:[]};// new device: only the latest item is new
  nwSv(o);return o};
 nwUnread=function(){const o=nwSt();return nwAll().filter(x=>!o.r.includes(x.id)&&(nwCa(x)>o.t||o.u.includes(x.id)))};
 nwReadAll=function(){const a=nwAll().map(nwCa).sort();nwSv({t:a.length?a[a.length-1]:"",r:[],u:[]});nwBadge()};
 nwLoad=function(){if(NWL2)return NWL2;NWL2=(async()=>{await null;try{for(let i=0;i<30&&!sb&&navigator.onLine!==false;i++)await new Promise(r=>setTimeout(r,500));if(!sb)throw 0;
-  const r=await Promise.race([sb.from("news").select("id,day,emoji,title,body,created_at").order("day",{ascending:false}).limit(300),new Promise((_,ko)=>setTimeout(()=>ko(0),12000))]);if(r.error)throw r.error;
-  NWS=r.data||[];try{localStorage.setItem("lxNwC",JSON.stringify(NWS))}catch(e){}}catch(e){}
+  const r=await Promise.race([lxNews(),new Promise((_,ko)=>setTimeout(()=>ko(0),12000))]);if(r.error)throw r.error;
+  NWS=r.data||[];try{localStorage.setItem(NWCK,JSON.stringify(NWS))}catch(e){}}catch(e){}
  finally{NWOK=true;NWL2=null;nwBadge();if(!$("nwP").classList.contains("hide"))nwRender();nwSoon(700)}})();return NWL2};
 function nwTry(){const h=$("home");if(NWC>=3||!NWOK||!h||h.classList.contains("hide")||!$("modal").classList.contains("hide"))return;const u=nwUnread();if(!u.length)return;NWC++;nwRead(u[0]);nwPop(u[0])}
 const nwSoon=ms=>setTimeout(()=>{try{nwTry()}catch(e){}},ms);
@@ -4832,5 +4846,108 @@ async function lxvIdle(){const now=Date.now();if(now-LXV.at<10*60000)return;LXV.
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lxvIdle()});
 setTimeout(lxvIdle,8000);
 try{if(!$("home").classList.contains("hide")){renderBan();nwBadge();nwLoad()}}catch(e){}
+// ===================== TWO LANGUAGES (January 2027) =====================
+// English at the site address, French at /fr. Same page, same database; each account has one main language.
+// Target Number is the same draw for everyone; word rounds and challenges have one draw and one leaderboard per language.
+Object.assign(T.en,{lxLgT:"🌐 Game language",lxLgQ:"Switch Lexicalc to {n}?",lxLgB:"<p>The whole game changes language: daily puzzle, rooms, duels and matches.</p><p>Your account, friends, results and streak are kept.</p>",lxLgGo:"Switch",lxLgErr:"The change couldn't be saved. Check your connection and try again.",
+ lxFrX:"{n} plays Lexicalc in another language: matches between the two languages aren't available yet.",lxFrH:"Friends who play in French aren't shown here: matches between the two languages aren't available yet.",
+ lxRoomX:"This room is in French: it can't be joined from the English version yet.",lxDuX:"This duel is in French: it can't be played in the English version yet.",
+ lxNwL:"Players",lxNwEn:"🇬🇧 English version",lxNwFr:"🇫🇷 French version"});
+Object.assign(T.fr,{lxLgT:"🌐 Langue du jeu",lxLgQ:"Passer Lexicalc en {n} ?",lxLgB:"<p>Tout le jeu change de langue : La partie du jour, les salons, les duels et les matchs.</p><p>Ton compte, tes amis, tes résultats et ta série sont gardés.</p>",lxLgGo:"Changer",lxLgErr:"Le changement n'a pas pu être enregistré. Vérifie ta connexion puis réessaie.",
+ lxFrX:"{n} joue à Lexicalc dans une autre langue : les parties entre les deux langues ne sont pas encore possibles.",lxFrH:"Les amis qui jouent en anglais n'apparaissent pas ici : les parties entre les deux langues ne sont pas encore possibles.",
+ lxRoomX:"Ce salon est en anglais : on ne peut pas encore le rejoindre depuis la version française.",lxDuX:"Ce duel est en anglais : il ne peut pas encore se jouer dans la version française.",
+ lxNwL:"Joueurs",lxNwEn:"🇬🇧 Version anglaise",lxNwFr:"🇫🇷 Version française"});
+// French texts
+Object.assign(T.fr,{wdHint:"",a3ExH:"",plS:"Chasse aux mots ou Nombre cible",a3Ly1S:"compact",dSolo:"partie du jour, partie classique, partie rapide",tagl:"Le jeu de lettres et de chiffres du jour",
+ discTxt:"Viens jouer à Lexicalc 🔤🔢 : un jeu gratuit de lettres et de chiffres, chaque jour, en solo ou entre amis !",
+ whatX:`<p><b>Lexicalc</b> est un jeu gratuit de lettres et de chiffres, avec un nouveau tirage chaque jour. Si tu as grandi avec le célèbre jeu télévisé de lettres et de chiffres, tu seras en terrain connu, avec quelques surprises en plus.</p>
+<h3>🎮 Les jeux</h3>
+<p>🔤 <b>Chasse aux mots</b> : choisis voyelles et consonnes jusqu'à avoir 10 lettres, puis trouve le mot le plus long possible en 30 secondes.</p>
+<p>🔢 <b>Nombre cible</b> : six nombres, une cible entre 101 et 999, et + − × ÷ pour l'atteindre (ou t'en approcher au plus près) en 45 secondes.</p>
+<p>⚡ <b>Sprint final</b> : retrouve 8 mots mélangés en 2 minutes. Tu bloques ? Passe et reviens-y plus tard.</p>
+<p>🎯 <b>Les défis</b> : thème, calcul mental, mots gigognes et orthographe, 30 secondes chacun.</p>
+<h3>📅 La partie du jour</h3>
+<p>Chaque jour à minuit, à ton heure : une Chasse aux mots, un Nombre cible, un défi et un Sprint final. Le même tirage pour tout le monde, un seul essai par épreuve. Découvre ta place parmi tes amis et combien de joueurs tu as battus, garde ta série et partage ton résultat, sans rien dévoiler.</p>
+<h3>🙋 En solo</h3>
+<p>🏆 <b>Partie classique</b> : les épreuves s'enchaînent, en 5 ou 15 minutes environ.</p>
+<p>🎲 <b>Partie rapide</b> : une seule manche du jeu de ton choix.</p>
+<h3>👥 Entre amis</h3>
+<p>Des salons en direct jusqu'à 16 joueurs, chacun sur son téléphone, des duels à jouer quand tu veux, entre amis ou par lien, et des matchs au tour par tour contre un ami, sur plusieurs jours.</p>
+<h3>📚 Mots acceptés</h3>
+<p>Noms, adjectifs et adverbes, au singulier comme au pluriel, au masculin comme au féminin. Les verbes sont acceptés à l'infinitif et au participe, mais la plupart des formes conjuguées sont refusées. Pas de noms propres, d'abréviations ni de mots avec trait d'union.</p>
+<h3>💾 Avec un compte</h3>
+<p>Tes scores sont gardés, tu peux ajouter des amis, comparer tes résultats aux leurs et être prévenu quand c'est ton tour. Tu peux aussi jouer sans compte, en invité.</p>`});
+{const R=(k,a,b)=>{const v=String(T.fr[k]||"");if(!v.includes(a))return console.warn("Text not found: fr "+k);T.fr[k]=v.replace(a,()=>b)};
+ R("iL"," (en Entraînement, tu choisis la durée)","");R("iC"," (en Entraînement, tu choisis la durée)","");
+ R("rL"," Dictionnaire français ou anglais au choix.</p>","</p><p>📚 Le dictionnaire accepte les noms, les adjectifs et les adverbes, au singulier et au pluriel, et les verbes à l'infinitif et au participe. La plupart des formes conjuguées sont refusées, comme les noms propres, les abréviations et les mots avec trait d'union.</p>");
+ R("rW","<p>Avant la partie, choisis le dictionnaire : français ou anglais.</p>","");
+ R("rT","<p>Les thèmes existent en français et en anglais : choisis le dictionnaire avant de jouer.</p>","");
+ R("rU"," Questions en français ou en anglais : choisis le dictionnaire avant de jouer.","");
+ R("rS","<p>Mots en français ou en anglais : choisis le dictionnaire avant de jouer.</p>","");
+ R("legX","13 novembre 2026","1er janvier 2027");
+ R("legX","Texte de la licence : fichier assets/lisezmoi.txt.","Texte de la licence : fichier assets/credits.txt. Compléments et vérifications : dictionnaire orthographique Grammalecte (Olivier R., MPL 2.0) et Wiktionnaire (CC BY-SA). Ordre de fréquence : FrequencyWords (Hermit Dave, CC BY-SA 4.0).");
+ R("legX","<p><b>Définitions</b> : Wiktionnaire et Wiktionary, sous licence CC BY-SA ; la source est indiquée avec chaque définition.</p>\n","")}
+
+// ----- French daily challenge: every theme / every pair once before repeating one -----
+// Sizes are frozen: for a later addition, add a new start date.
+const FRC_D="2027-01-04",FRC_N={t:DFT.fr.length,u:DFU.fr.length};
+dyGen=(o=>function(day,g){if(g!=="df")return o.apply(this,arguments);day=String(day);
+ const ty=dyType(day),seed="dcdl|"+day+"|"+g+"|"+ty;if(ty==="k")return dfGenK(rngOf(seed));
+ const n=FRC_N[ty],k=dDiff(FRC_D,day),c=Math.floor(k/n),p=sh(Array.from({length:n},(_,i)=>i),rngOf("lxcycf|"+ty+"|"+c)),x=p[k-c*n];
+ if(ty==="u")return{g:"u",lg:"fr",i:x,l:scr(dfU10(DFU.fr[x]),rngOf(seed))};
+ return dfGenTh("fr",x,rngOf(seed))||dfGenT("fr",rngOf(seed))})(dyGen);
+
+// ----- changing language -----
+const lxNm=l=>l==="fr"?(L==="fr"?"français":"French"):(L==="fr"?"anglais":"English");
+function lxGo(l){try{localStorage.setItem("lxlang",l)}catch(e){}if(ACC)ACC.lang=l;if(ACC)putAcc();
+ const u=new URLSearchParams(frIn0||mpJoin0||chIn0||nfIn0?LXS0:"");u.delete("lang");u.delete("app");const q=u.toString();location.replace(location.pathname+(q?"?"+q:""));}
+async function lxSet(l){if(l===GL&&!(ACC&&ACC.lang&&ACC.lang!==l))return;
+ if(ME||ACC&&SESS){modal(t("lxLgT"),"<p>…</p>",[]);let ok=false;try{const r=await Promise.race([sb.rpc("set_lang",{p_lang:l}),wait(8000).then(()=>({error:1}))]);ok=!r.error&&r.data==="ok"}catch(e){}
+  if(!ok)return modal(t("oops"),"<p>"+t("lxLgErr")+"</p>",[{l:t("ok"),c:"p",f:closeModal}])}
+ try{localStorage.setItem("lxsw","1")}catch(e){}
+ if(l===GL){if(ACC){ACC.lang=l;putAcc()}return closeModal()}lxGo(l)}
+// the setting is shown to people who play in French, who have already switched, and to the admin
+const lxShow=()=>{try{return GL==="fr"||localStorage.getItem("lxsw")==="1"||admIs()}catch(e){return GL==="fr"}};
+function lxUI(){$("lxLgB").classList.toggle("hide",!lxShow());all("[data-lxl]").forEach(b=>b.classList.toggle("p",b.dataset.lxl===GL))}
+all("[data-lxl]").forEach(b=>b.onclick=()=>{const l=b.dataset.lxl;if(l===GL)return;
+ modal(t("lxLgT"),"<p><b>"+t("lxLgQ",lxNm(l))+"</b></p>"+t("lxLgB"),[{l:t("cancel"),f:closeModal},{l:t("lxLgGo"),c:"p",f:()=>lxSet(l)}])});
+renderSet=(o=>function(){const r=o.apply(this,arguments);try{lxUI()}catch(e){}return r})(renderSet);
+// the account's language wins: checked once per sign-in, applied when no round is being played
+let LXP=null,LXCK=null;
+const lxFree=()=>!MP&&$("modal").classList.contains("hide")&&["home","intro","loginP"].some(i=>!$(i).classList.contains("hide"));
+function lxApply(){if(!LXP||!ACC||!lxFree())return;const a=LXP;LXP=null;
+ if(LXD&&!LXLINK&&!LXAPP&&LXD!==a){// signed in with an account in the other language, and came through this language's own address: ask
+  const fr=LXD==="fr",no=()=>{closeModal();if(a!==GL)lxGo(a)};
+  return modal("🌐 Lexicalc",fr?"<p><b>Ton compte joue en anglais. Passer en français ?</b></p><p>Tu pourras changer d'avis dans ⚙️ Réglages.</p>":"<p><b>Your account plays in French. Switch to English?</b></p><p>You can change your mind in ⚙️ Settings.</p>",
+   [{l:fr?"Rester en anglais":"Stay in French",f:no},{l:fr?"Oui, en français":"Yes, in English",c:"p",f:()=>lxSet(LXD)}])}
+ if(a===GL)return;
+ let n=0;try{n=+sessionStorage.getItem("lxrl")||0}catch(e){}if(Date.now()-n<8000)return;try{sessionStorage.setItem("lxrl",Date.now())}catch(e){}lxGo(a)}
+async function lxSync(){if(!sb||!SESS||!ACC||LXCK===ACC.id)return;const id=LXCK=ACC.id;
+ try{const r=await sb.rpc("my_lang");if(r.error)throw 0;if(!ACC||ACC.id!==id||r.data!=="fr"&&r.data!=="en")return;ACC.lang=r.data;putAcc();
+  LXP=r.data===GL&&!(LXD&&!LXLINK&&!LXAPP&&LXD!==r.data)?null:r.data;lxApply()}catch(e){if(LXCK===id)LXCK=null}}
+setSess=(o=>async function(){const r=await o.apply(this,arguments);try{lxSync()}catch(e){}return r})(setSess);
+onShow=(o=>function(id){const r=o.apply(this,arguments);try{if(LXP&&(id==="home"||id==="intro"))setTimeout(lxApply,250)}catch(e){}return r})(onShow);
+try{new MutationObserver(()=>{if(LXP)setTimeout(lxApply,250)}).observe($("modal"),{attributes:true,attributeFilter:["class"]})}catch(e){}
+
+// ----- friends, duels, matches and rooms: same language only for now -----
+let LXOT=0;
+async function lxFrL(){LXOT=0;const[r,g]=await Promise.all([sb.rpc("friend_list"),Promise.race([sb.rpc("friend_langs"),wait(5000).then(()=>null)]).catch(()=>null)]);
+ if(!r.error&&g&&!g.error){const o=new Set((g.data||[]).filter(x=>x.lang&&x.lang!==GL).map(x=>x.id)),a=(r.data||[]).filter(x=>!(x.state==="friend"&&o.has(x.id)));LXOT=(r.data||[]).length-a.length;return{data:a,error:null}}
+ return r}
+function lxFrN(f){return f&&LXOT?'<p class="dnote" style="margin-top:10px">'+esc(t("lxFrH"))+"</p>":""}
+mpOnState=(o=>function(p){if(MP&&!MP.host&&p&&(p.gl||"en")!==GL){const M=MP;setTimeout(()=>{if(MP===M)mpQuit("lxRoomX")},0);return}return o.apply(this,arguments)})(mpOnState);
+chOpenLink=(o=>function(d){if(d&&d!=="bad"&&!d.a&&d.d&&d.d!==GL&&chOk(d))return modal(t("chT"),"<p>"+esc(t("lxDuX"))+"</p>",[{l:t("ok"),c:"p",f:closeModal}]);return o.apply(this,arguments)})(chOpenLink);
+
+// ----- news: one list per language -----
+async function lxNews(){const Q=f=>{let q=sb.from("news").select("id,day,emoji,title,body,created_at");if(f)q=q.eq("lang",GL);return q.order("day",{ascending:false}).limit(300)};
+ const r=await Q(1);return r.error&&GL==="en"?Q(0):r}
+function lxNwS(){return'<label for="nwFl">'+t("lxNwL")+'</label><select class="fi" id="nwFl"><option value="en">'+t("lxNwEn")+'</option><option value="fr"'+(GL==="fr"?" selected":"")+">"+t("lxNwFr")+"</option></select>"}
+function lxNwL(){const e=$("nwFl");return e&&e.value==="fr"?{lang:"fr"}:{}}
+// Admin: list of the news items published in both languages
+nwAdmList=(o=>async function(){const el=$("nwSL");if(!el)return;let a=null;try{const r=await sb.from("news").select("id,day,emoji,title,lang").order("day",{ascending:false}).limit(300);if(!r.error)a=r.data}catch(e){}
+ if(!a||$("nwSL")!==el)return a?0:o.apply(this,arguments);
+ el.innerHTML=a.length?a.map(x=>'<div class="nwS"><span><b>'+(x.lang==="fr"?"🇫🇷 ":"🇬🇧 ")+esc((x.emoji||"")+" "+x.title)+"</b><small>"+esc(nwDate(String(x.day).slice(0,10)))+'</small></span><button class="btn dng" data-nwd="'+x.id+'" style="width:auto;padding:0 12px">🗑</button></div>').join(""):'<p class="dnote">'+t("nwNone")+"</p>";
+ all("#nwSL [data-nwd]").forEach(b=>b.onclick=()=>modal(t("nwT"),"<p>"+t("nwDel")+"</p>",[{l:t("no"),f:closeModal},{l:t("nwDel").replace(/ .*/,""),c:"p",f:async()=>{closeModal();
+  try{const r=await sb.from("news").delete().eq("id",+b.dataset.nwd);if(r.error)throw r.error;NWS=NWS.filter(x=>x.id!==+b.dataset.nwd);try{localStorage.setItem(NWCK,JSON.stringify(NWS))}catch(e){}toast(t("nwDelOk"))}catch(e){toast(t("nwErr"))}nwAdmList();nwBadge()}}]))})(nwAdmList);
 applyLang();
 </script></body></html>
