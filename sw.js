@@ -11,10 +11,10 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
 })()));
 
 const OFF = `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lexicalc</title><body style="margin:0;background:#fbf6ee;color:#1d2433;font:18px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box">
-<div><div style="font-size:64px">📴</div><h2 style="color:#0f8b8d">Lexicalc</h2>
+<title>Lexicalc</title><body style="margin:0;background:#060b1a radial-gradient(120% 620px at 50% 0,#1b4274,#0f1e48 48%,#060b1a) no-repeat;color-scheme:dark;color:#fff;font:18px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box">
+<div><div style="font-size:64px">📴</div><h2 style="color:#fbbf24">Lexicalc</h2>
 <p id="p">Lexicalc needs an internet connection to work.</p>
-<button id="b" onclick="location.reload()" style="font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:12px;background:#0f8b8d;color:#fff;margin-top:12px">🔄 Try again</button></div>
+<button id="b" onclick="location.reload()" style="font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#fbc94b,#f59e0b);color:#10141f;margin-top:12px">🔄 Try again</button></div>
 <script>try{if(localStorage.getItem("lxlang")==="fr"){document.getElementById("p").textContent="Lexicalc a besoin d'une connexion internet pour fonctionner.";document.getElementById("b").textContent="🔄 Réessayer"}}catch(e){}</script>`;
 
 self.addEventListener("fetch", e => {
